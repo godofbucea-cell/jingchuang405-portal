@@ -1,0 +1,108 @@
+@import url("home.css"); /* 继承基础样式 */
+
+.contact-section {
+    width: 100%;
+    min-height: 1080px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #0b0f19 0%, #090c14 100%);
+    color: #e0e6f0;
+    padding: 100px 0;
+}
+
+.contact-container {
+    width: 900px;
+    text-align: center;
+}
+
+.contact-container h1 {
+    font-size: 48px;
+    color: #00c6ff;
+    text-shadow: 0 0 12px rgba(0,198,255,0.6);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #a0aec0;
+    margin-bottom: 60px;
+    font-size: 18px;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.info-box {
+    background: rgba(15, 20, 30, 0.7);
+    border: 1px solid rgba(0,198,255,0.2);
+    border-radius: 15px;
+    padding: 25px 35px;
+    width: 260px;
+    box-shadow: 0 0 10px rgba(0,198,255,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.info-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(0,198,255,0.5);
+}
+
+.info-box a {
+    color: #00c6ff;
+    text-decoration: none;
+}
+.info-box a:hover {
+    text-decoration: underline;
+}
+
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+#contact-form input,
+#contact-form textarea {
+    width: 80%;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,198,255,0.25);
+    background: rgba(10, 15, 25, 0.8);
+    color: #e0e6f0;
+    font-size: 16px;
+    resize: none;
+    outline: none;
+}
+
+#contact-form textarea {
+    height: 150px;
+}
+
+#contact-form button {
+    background: linear-gradient(135deg, #00c6ff, #1de9b6);
+    border: none;
+    padding: 14px 40px;
+    border-radius: 35px;
+    cursor: pointer;
+    color: #0b0f19;
+    font-weight: bold;
+    font-size: 18px;
+    box-shadow: 0 0 15px rgba(0, 198, 255, 0.3);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+#contact-form button:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 0 25px rgba(0, 198, 255, 0.5);
+}
+
+footer {
+    text-align: center;
+}
+

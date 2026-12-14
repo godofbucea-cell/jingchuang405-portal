@@ -1,0 +1,761 @@
+{
+  "admins": [],
+  "competitions": [
+    {
+      "id": "1763054585907",
+      "title": "中国大学生工程实践与创新能力竞赛（工训赛）",
+      "awards": [
+        {
+          "id": "1763841283600",
+          "name": "北京市一等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "垃圾分类",
+          "imageUrl": null,
+          "teamLeader": "",
+          "members": ""
+        },
+        {
+          "id": "1763952991122",
+          "name": "北京市二等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "垃圾分类",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763953174917",
+          "name": "北京市二等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "垃圾分类",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763953230413",
+          "name": "北京市二等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "垃圾分类",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763953493799",
+          "name": "全国一等奖",
+          "level": "国家级",
+          "year": "2025",
+          "track": "太阳能电动车",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763953527071",
+          "name": "全国二等奖",
+          "level": "国家级",
+          "year": "2025",
+          "track": "太阳能电动车",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763953563525",
+          "name": "北京市一等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "太阳能电动车",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763953585768",
+          "name": "北京市一等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "太阳能电动车",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763953610323",
+          "name": "北京市二等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "太阳能电动车",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763953659480",
+          "name": "全国二等奖",
+          "level": "国家级",
+          "year": "2025",
+          "track": "温差电动车",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763953680295",
+          "name": "全国二等奖",
+          "level": "国家级",
+          "year": "2025",
+          "track": "温差电动车",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763953722457",
+          "name": "北京市特等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "温差电动车",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763953736377",
+          "name": "北京市特等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "温差电动车",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763953746106",
+          "name": "北京市特等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "温差电动车",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        }
+      ],
+      "description": "工作室优势项目，机械类最高殿堂之一，两年一届，奇数年工训年，偶数年机创年",
+      "website": "http://gcxl.edu.cn/"
+    },
+    {
+      "id": "1763750946428",
+      "title": "全国大学生电子设计竞赛",
+      "awards": [
+        {
+          "id": "1763922548576",
+          "name": "北京市三等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "C题（基于单目视觉的目标物测量装置）",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        }
+      ],
+      "description": "硬件最高殿堂，两年一届，奇数年国赛年，偶数年省赛年",
+      "website": "https://www.nuedc-training.com.cn/"
+    },
+    {
+      "id": "1763922615479",
+      "title": "全国大学生机械创新与设计大赛（机创赛）",
+      "awards": [
+        {
+          "id": "1763923604724",
+          "name": "北京市二等奖",
+          "level": "省部级",
+          "year": "2024",
+          "track": "高性能仿生蝴蝶",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        }
+      ],
+      "description": "工作室优势项目，机械类级最高殿堂之一，两年一届，奇数年工训年，偶数年机创年",
+      "website": "https://11umic.hust.edu.cn/"
+    },
+    {
+      "id": "1763923890095",
+      "title": "中国机器人及人工智能大赛",
+      "awards": [
+        {
+          "id": "1763924069177",
+          "name": "全国总决赛二等奖",
+          "level": "国家级",
+          "year": "2025",
+          "track": "机器人创新赛",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763924176546",
+          "name": "全国总决赛二等奖",
+          "level": "国家级",
+          "year": "2025",
+          "track": "人工智能创新赛",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763924360359",
+          "name": "全国总决赛三等奖",
+          "level": "国家级",
+          "year": "2025",
+          "track": "机器人竞技赛（iloboke足球）",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763924613727",
+          "name": "北京市一等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "机器人竞技赛（iloboke足球）",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763960019949",
+          "name": "全国三等奖",
+          "level": "国家级",
+          "year": "2025",
+          "track": "全地形协同机器人",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763960097474",
+          "name": "北京市二等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "全地形协同机器人",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763973894479",
+          "name": "北京市三等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "全地形协同机器人",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        }
+      ],
+      "description": "仅有的几个机器人比赛之一",
+      "website": "https://craic.yuntop.com/#/index"
+    },
+    {
+      "id": "1763949150116",
+      "title": "睿抗机器人开发者大赛",
+      "awards": [
+        {
+          "id": "1763949313163",
+          "name": "全国总决赛三等奖",
+          "level": "国家级",
+          "year": "2025",
+          "track": "足球竞技",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763960211249",
+          "name": "北京市三等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "足球竞技",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        }
+      ],
+      "description": "仅有的几个机器人大赛之一",
+      "website": "https://www.raicom.com.cn/match.html"
+    },
+    {
+      "id": "1763949353798",
+      "title": "全国大学生数学建模竞赛（国赛）",
+      "awards": [
+        {
+          "id": "1763949593764",
+          "name": "北京市二等奖",
+          "level": "省部级",
+          "year": "2024",
+          "track": "A题（板凳龙闹元宵）",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        }
+      ],
+      "description": "通宵熬夜大赛、语文建模大赛、AI比拼大赛",
+      "website": "https://www.mcm.edu.cn/"
+    },
+    {
+      "id": "1763949641319",
+      "title": "美国大学生数学建模竞赛（美赛）",
+      "awards": [
+        {
+          "id": "1763949781271",
+          "name": "S奖",
+          "level": "国际级",
+          "year": "2025",
+          "track": "D题（A Roadmap to a Better City）",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763974130180",
+          "name": "S奖",
+          "level": "国际级",
+          "year": "2025",
+          "track": "D题（A Roadmap to a Better City）",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        }
+      ],
+      "description": "通宵熬夜大赛、语文建模大赛、AI比拼大赛",
+      "website": "https://www.comap.com/contests/mcm-icm"
+    },
+    {
+      "id": "1763954624832",
+      "title": "“挑战杯”首都大学生课外学术科技竞赛",
+      "awards": [
+        {
+          "id": "1763954982583",
+          "name": "一等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "“青聚 AI”人工智能+专项赛",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763955065481",
+          "name": "三等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "“青智未来”新质生产力专项赛",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        }
+      ],
+      "description": "本科生最高殿堂",
+      "website": "https://www.tiaozhanbei.net/"
+    },
+    {
+      "id": "1763955254781",
+      "title": "“京彩大创”北京大学生创新创业大赛",
+      "awards": [
+        {
+          "id": "1763955441279",
+          "name": "三等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "主赛道",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1765693446408",
+          "name": "二等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "华为产业赛应用赛道",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        }
+      ],
+      "description": "经典创赛",
+      "website": "https://www.bjbys.net.cn/"
+    },
+    {
+      "id": "1763955276181",
+      "title": "“蓝桥杯”全国软件和信息技术专业人才大赛",
+      "awards": [
+        {
+          "id": "1763974376461",
+          "name": "北京市三等奖",
+          "level": "省部级",
+          "year": "2024",
+          "track": "C/C++赛道B组",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763974436637",
+          "name": "北京市三等奖",
+          "level": "省部级",
+          "year": "2024",
+          "track": "C/C++赛道B组",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763974465015",
+          "name": "北京市三等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "C/C++赛道A组",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763974588957",
+          "name": "北京市一等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "嵌入式设计赛",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763974623113",
+          "name": "北京市一等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "嵌入式设计赛",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763974701076",
+          "name": "北京市二等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "C/C++赛道B组",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        }
+      ],
+      "description": "2025年工信部退出，本页存放绝版证书",
+      "website": "https://dasai.lanqiao.cn/"
+    },
+    {
+      "id": "1763955305185",
+      "title": "中国大学生计算机设计大赛",
+      "awards": [
+        {
+          "id": "1763959302729",
+          "name": "北京市三等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "人工智能赛道",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763959406927",
+          "name": "北京市三等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "软件应用与开发赛道",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763959524942",
+          "name": "北京市三等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "软件应用与开发赛道",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        }
+      ],
+      "description": "交钱就给奖大赛",
+      "website": "https://jsjds.blcu.edu.cn/index.htm"
+    },
+    {
+      "id": "1763956087555",
+      "title": "全国大学生统计建模大赛",
+      "awards": [
+        {
+          "id": "1763959693006",
+          "name": "北京市三等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        }
+      ],
+      "description": "祖传论文比拼大赛",
+      "website": "http://tjjmds.ai-learning.net/"
+    },
+    {
+      "id": "1763956098080",
+      "title": "京南地区人工智能与机器人创新创业大赛",
+      "awards": [
+        {
+          "id": "1763959809125",
+          "name": "北京市二等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "基于深度学习的图像识别赛",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        }
+      ],
+      "description": "绝版证书",
+      "website": ""
+    },
+    {
+      "id": "1763956159265",
+      "title": "中国国际大学生创新大赛（原互联网+）",
+      "awards": [
+        {
+          "id": "1763960334239",
+          "name": "北京市三等奖",
+          "level": "省部级",
+          "year": "2025",
+          "track": "高教主赛道低空经济赛道",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        },
+        {
+          "id": "1763975773535",
+          "name": "北京市三等奖",
+          "level": "省部级",
+          "year": "2023",
+          "track": "高教主赛道",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        }
+      ],
+      "description": "本科生最高竞赛殿堂",
+      "website": "https://cy.ncss.cn/"
+    },
+    {
+      "id": "1765693627481",
+      "title": "全国大学生职业生涯规划大赛",
+      "awards": [
+        {
+          "id": "1783433710935",
+          "name": "全国大学生职业生涯规划大赛北京市赛银牌",
+          "level": "省部级",
+          "year": "2026",
+          "track": "成长赛道",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        }
+      ],
+      "description": "适合实习和工作。成长赛道市赛以上有2分钟的天降offer实习机会，就业赛道市赛以上直接发岗位",
+      "website": "https://zgs.chsi.com.cn/home"
+    },
+    {
+      "id": "1765694024859",
+      "title": "ACM-ICPC国际大学生程序设计竞赛",
+      "awards": [
+        {
+          "id": "1783433120243",
+          "name": "ACM-ICPC国际大学生程序设计竞赛全国邀请赛（武汉）金牌/10th/C题最快解题奖",
+          "level": "国家级",
+          "year": "2026",
+          "track": "全国邀请赛",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        }
+      ],
+      "description": "智力天花板大赛，天赋哥比拼大赛，大厂直通大赛。竞赛名录第三，本科能获得的最顶尖竞赛。",
+      "website": "https://icpc.global/"
+    },
+    {
+      "id": "1783433164907",
+      "title": "CCPC中国大学生程序设计竞赛",
+      "awards": [
+        {
+          "id": "1783433267360",
+          "name": "CCPC北京市赛银牌",
+          "level": "省部级",
+          "year": "2026",
+          "track": "北京市赛",
+          "teamLeader": "",
+          "members": "",
+          "imageUrl": null
+        }
+      ],
+      "description": "国内最高级别程序设计竞赛",
+      "website": "https://ccpc.io/"
+    }
+  ],
+  "members": [
+    {
+      "id": 1001,
+      "name": "示例成员A",
+      "role": "负责人",
+      "category": "学生负责人",
+      "class": "示例班级",
+      "avatar": null,
+      "generation": 0,
+      "awards": [],
+      "resume": "这是一条虚构的示例简介，仅用于展示数据结构。"
+    },
+    {
+      "id": 1002,
+      "name": "示例成员B",
+      "role": "成员",
+      "category": "核心成员",
+      "class": "示例班级",
+      "avatar": null,
+      "generation": 0,
+      "awards": [
+        {
+          "text": "示例奖项（虚构）",
+          "role": "成员",
+          "level": "校级"
+        }
+      ],
+      "resume": "这是一条虚构的示例简介，仅用于展示数据结构。"
+    },
+    {
+      "id": 1003,
+      "name": "示例成员C",
+      "role": "成员",
+      "category": "核心成员",
+      "class": "示例班级",
+      "avatar": null,
+      "generation": 0,
+      "awards": [],
+      "resume": "这是一条虚构的示例简介，仅用于展示数据结构。"
+    },
+    {
+      "id": 1004,
+      "name": "示例成员D",
+      "role": "成员",
+      "category": "核心成员",
+      "class": "示例班级",
+      "avatar": null,
+      "generation": 0,
+      "awards": [],
+      "resume": "这是一条虚构的示例简介，仅用于展示数据结构。"
+    },
+    {
+      "id": 1005,
+      "name": "示例教师",
+      "role": "指导老师",
+      "category": "指导老师",
+      "class": "",
+      "avatar": null,
+      "generation": 0,
+      "awards": [],
+      "resume": ""
+    }
+  ],
+  "awards": [],
+  "softwareCopyrights": [],
+  "patents": [],
+  "intellectualProperties": [
+    {
+      "id": "1763973014340",
+      "type": "copyright",
+      "name": "仿生蝴蝶可视化系统",
+      "number": "2025SR0920331",
+      "authors": "工作室成员（示例）",
+      "date": "2025-06-03",
+      "status": "已授权",
+      "patentType": "",
+      "imageUrl": null,
+      "createdAt": "2025-11-24T08:30:14.340Z"
+    },
+    {
+      "id": "1764575955309",
+      "type": "patent",
+      "name": "沙障铺设装置及沙障铺设方法",
+      "number": "2025SR0920331",
+      "authors": "工作室成员（示例）",
+      "date": "2025-02-18",
+      "status": "实审中",
+      "patentType": "发明专利",
+      "imageUrl": null,
+      "createdAt": "2025-12-01T07:59:15.309Z"
+    }
+  ],
+  "news": [
+    {
+      "id": "1000000000001",
+      "title": "示例公告",
+      "content": "这是一条虚构的示例公告，用于展示新闻模块。",
+      "richContent": "<p>这是一条虚构的示例公告，用于展示新闻模块。</p>",
+      "summary": "示例公告",
+      "publishDate": "2026-01-01",
+      "coverImageUrl": null,
+      "imageUrl": null,
+      "attachments": [],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "viewCount": 0
+    }
+  ],
+  "messages": [],
+  "countdowns": [
+    {
+      "id": "1764573516471",
+      "title": "全国大学生机械创新与设计大赛市赛",
+      "targetDate": "2026-05-10T08:00",
+      "description": "工作室明星主打项目之一",
+      "createdAt": "2025-12-01T07:18:36.471Z",
+      "updatedAt": "2025-12-01T08:02:40.956Z"
+    },
+    {
+      "id": "1764574579549",
+      "title": "成图大赛市赛",
+      "targetDate": "2025-12-06T08:00",
+      "description": "机械设计硬实力比拼。比赛地点：北京航空航天大学",
+      "createdAt": "2025-12-01T07:36:19.549Z",
+      "updatedAt": "2025-12-01T08:02:31.708Z"
+    },
+    {
+      "id": "1764576118048",
+      "title": "北京市大学生工程实践与创新能力竞赛",
+      "targetDate": "2026-03-25T10:00",
+      "description": "工作室主打项目之一",
+      "createdAt": "2025-12-01T08:01:58.048Z"
+    },
+    {
+      "id": "1764576287503",
+      "title": "“鲁班杯”大学生创新创业竞赛（“挑战杯”校赛）院赛",
+      "targetDate": "2025-12-24T13:30",
+      "description": "",
+      "createdAt": "2025-12-01T08:04:47.503Z"
+    }
+  ]
+}

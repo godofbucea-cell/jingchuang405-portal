@@ -1,0 +1,313 @@
+/* ================================
+   新闻详情页面样式（微信公众号风格，深色主题）
+   ================================ */
+
+.news-detail-section {
+    min-height: 80vh;
+    background: radial-gradient(circle at center, #0b0f19 0%, #090c14 100%);
+    padding: 20px 0;
+}
+
+.news-detail-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(15, 20, 30, 0.85);
+    min-height: calc(100vh - 200px);
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(0, 198, 255, 0.1);
+    border: 1px solid rgba(0, 198, 255, 0.15);
+}
+
+/* 返回导航 */
+.back-nav {
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(0, 198, 255, 0.2);
+    background: transparent;
+}
+
+.back-btn {
+    display: inline-block;
+    color: #00c6ff;
+    text-decoration: none;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    text-shadow: 0 0 8px rgba(0, 198, 255, 0.5);
+}
+
+.back-btn:hover {
+    color: #1de9b6;
+    text-shadow: 0 0 12px rgba(29, 233, 182, 0.6);
+}
+
+/* 新闻详情内容 */
+.news-detail-content {
+    padding: 20px;
+}
+
+/* 加载状态 */
+.loading,
+.error {
+    text-align: center;
+    padding: 60px 20px;
+    color: #a0aec0;
+    font-size: 16px;
+}
+
+.error {
+    color: #ff6b6b;
+}
+
+/* 新闻标题 */
+.news-detail-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #e0e6f0;
+    line-height: 1.5;
+    margin: 0 0 15px 0;
+    word-wrap: break-word;
+    text-shadow: 0 0 10px rgba(0, 198, 255, 0.3);
+}
+
+/* 新闻封面图（放在最顶部） */
+.news-detail-cover {
+    width: 100%;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 198, 255, 0.2);
+    box-shadow: 0 0 20px rgba(0, 198, 255, 0.1);
+}
+
+.news-detail-cover img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 新闻元信息 */
+.news-detail-meta {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #a0aec0;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(0, 198, 255, 0.2);
+}
+
+.news-detail-author {
+    margin-right: 15px;
+    color: #00c6ff;
+}
+
+.news-detail-date {
+    margin: 0;
+}
+
+/* 摘要 */
+.news-detail-summary {
+    font-size: 15px;
+    color: #a0aec0;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: rgba(0, 198, 255, 0.05);
+    border-left: 3px solid rgba(0, 198, 255, 0.3);
+    border-radius: 4px;
+}
+
+/* 新闻正文 */
+.news-detail-body {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #cbd5e0;
+    word-wrap: break-word;
+}
+
+.news-detail-body p {
+    margin: 0 0 15px 0;
+}
+
+.news-detail-body p:last-child {
+    margin-bottom: 0;
+}
+
+/* 富文本内容样式 */
+.news-detail-body.rich-content {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #cbd5e0;
+}
+
+.news-detail-body.rich-content h1,
+.news-detail-body.rich-content h2,
+.news-detail-body.rich-content h3 {
+    color: #e0e6f0;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.news-detail-body.rich-content h1 {
+    font-size: 24px;
+}
+
+.news-detail-body.rich-content h2 {
+    font-size: 20px;
+}
+
+.news-detail-body.rich-content h3 {
+    font-size: 18px;
+}
+
+.news-detail-body.rich-content p {
+    margin: 0 0 15px 0;
+}
+
+.news-detail-body.rich-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 20px 0;
+    display: block;
+}
+
+.news-detail-body.rich-content blockquote {
+    border-left: 4px solid rgba(0, 198, 255, 0.3);
+    padding-left: 15px;
+    margin: 20px 0;
+    color: #a0aec0;
+    font-style: italic;
+    background: rgba(0, 198, 255, 0.05);
+    padding: 15px;
+    border-radius: 4px;
+}
+
+.news-detail-body.rich-content ul,
+.news-detail-body.rich-content ol {
+    margin: 15px 0;
+    padding-left: 25px;
+}
+
+.news-detail-body.rich-content li {
+    margin: 8px 0;
+}
+
+.news-detail-body.rich-content a {
+    color: #00c6ff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 198, 255, 0.3);
+    transition: all 0.2s ease;
+}
+
+.news-detail-body.rich-content a:hover {
+    color: #1de9b6;
+    border-bottom-color: rgba(29, 233, 182, 0.5);
+}
+
+.news-detail-body.rich-content code {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    color: #1de9b6;
+}
+
+.news-detail-body.rich-content pre {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+.news-detail-body.rich-content pre code {
+    background: none;
+    padding: 0;
+    color: #cbd5e0;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .news-detail-container {
+        margin: 0;
+    }
+    
+    .news-detail-content {
+        padding: 15px;
+    }
+    
+    .news-detail-title {
+        font-size: 20px;
+    }
+    
+    .news-detail-body {
+        font-size: 15px;
+    }
+}
+
+/* ===============================
+   📎 附件列表样式
+   =============================== */
+
+.news-attachments {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(0, 198, 255, 0.2);
+}
+
+.attachments-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #00c6ff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 8px rgba(0, 198, 255, 0.4);
+}
+
+.attachments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.attachment-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    background: rgba(15, 20, 30, 0.6);
+    border: 1px solid rgba(0, 198, 255, 0.2);
+    border-radius: 10px;
+    color: #e0e6f0;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.attachment-link:hover {
+    background: rgba(15, 20, 30, 0.9);
+    border-color: rgba(0, 198, 255, 0.5);
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(0, 198, 255, 0.2);
+}
+
+.attachment-link .attachment-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.attachment-link .attachment-name {
+    flex: 1;
+    font-size: 15px;
+    color: #e0e6f0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.attachment-link .attachment-size {
+    font-size: 13px;
+    color: #a0aec0;
+    flex-shrink: 0;
+}
+

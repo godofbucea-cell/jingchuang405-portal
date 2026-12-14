@@ -1,0 +1,547 @@
+body {
+    font-family: "Microsoft YaHei", sans-serif;
+    background: radial-gradient(circle at center, #0b0f19 0%, #090c14 50%, #0b0f19 100%);
+    background-attachment: fixed;
+    color: #e0e6f0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* 背景装饰光效 */
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, 
+        rgba(0, 198, 255, 0.08) 0%,
+        rgba(29, 233, 182, 0.05) 30%,
+        transparent 70%);
+    animation: backgroundPulse 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes backgroundPulse {
+    0%, 100% { 
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 0.8;
+        transform: scale(1.1);
+    }
+}
+
+/* ==================== 外层布局 ==================== */
+.edit-wrapper {
+    width: 78%;
+    min-height: 90vh;
+    padding: 40px 60px;
+    margin-top: 30px;
+    background: linear-gradient(135deg, 
+        rgba(15, 20, 30, 0.95),
+        rgba(10, 15, 25, 0.95));
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(0, 198, 255, 0.15),
+                inset 0 0 60px rgba(0, 198, 255, 0.05);
+    border: 2px solid rgba(0, 198, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+}
+
+/* 顶部发光条 */
+.edit-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, 
+        #00c6ff,
+        #1de9b6,
+        #00c6ff);
+    background-size: 200% 100%;
+    animation: gradientFlow 3s linear infinite;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+/* ==================== 顶部标题区 ==================== */
+.edit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(0, 198, 255, 0.2);
+    position: relative;
+}
+
+.edit-header::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, #00c6ff, #1de9b6);
+    box-shadow: 0 0 10px rgba(0, 198, 255, 0.8);
+}
+
+.edit-header h1 {
+    font-size: 32px;
+    margin: 0;
+    color: #00c6ff;
+    text-shadow: 0 0 20px rgba(0, 198, 255, 0.6),
+                 0 0 40px rgba(0, 198, 255, 0.3);
+    background: linear-gradient(135deg, #00c6ff, #1de9b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.header-btns {
+    display: flex;
+    gap: 8px;
+}
+
+/* ==================== 顶部按钮 ==================== */
+.back-btn {
+    background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(58, 80, 107, 0.8));
+    border: 1px solid rgba(0, 198, 255, 0.3);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3),
+                0 0 10px rgba(0, 198, 255, 0.1);
+}
+.back-btn:hover {
+    background: linear-gradient(135deg, rgba(58, 80, 107, 0.9), rgba(74, 107, 145, 0.9));
+    border-color: rgba(0, 198, 255, 0.5);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4),
+                0 0 15px rgba(0, 198, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.delete-btn {
+    background: linear-gradient(135deg, #ff4d4f, #ff1f2a);
+    border: 1px solid rgba(255, 77, 79, 0.5);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(255, 77, 79, 0.3),
+                0 0 10px rgba(255, 77, 79, 0.2);
+}
+.delete-btn:hover {
+    background: linear-gradient(135deg, #ff1f2a, #d9363e);
+    box-shadow: 0 6px 20px rgba(255, 77, 79, 0.5),
+                0 0 15px rgba(255, 77, 79, 0.4);
+    transform: translateY(-2px);
+}
+
+/* ==================== 主体编辑区 ==================== */
+.edit-container {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr; /* ✅ 调整比例，右侧稍窄 */
+    width: 100%;
+    justify-content: center;
+    align-items: stretch;
+    gap: 32px;
+    flex: 1;
+}
+
+/* ==================== 左侧个人资料 ==================== */
+.profile-left {
+    background: linear-gradient(135deg, 
+        rgba(20, 25, 35, 0.9),
+        rgba(15, 20, 30, 0.9));
+    border-radius: 20px;
+    padding: 30px 32px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(0, 198, 255, 0.1),
+                inset 0 0 40px rgba(0, 198, 255, 0.05);
+    border: 2px solid rgba(0, 198, 255, 0.15);
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: auto;
+    min-height: auto;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.profile-left:hover {
+    border-color: rgba(0, 198, 255, 0.3);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(0, 198, 255, 0.2),
+                inset 0 0 50px rgba(0, 198, 255, 0.08);
+}
+
+.avatar-box {
+    text-align: center;
+    margin-bottom: 25px;
+    position: relative;
+}
+.avatar-box img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(0, 198, 255, 0.4);
+    box-shadow: 0 0 30px rgba(0, 198, 255, 0.4),
+                0 0 60px rgba(29, 233, 182, 0.2),
+                inset 0 0 30px rgba(0, 198, 255, 0.1);
+    transition: all 0.4s ease;
+    animation: avatarGlow 3s ease-in-out infinite;
+}
+
+@keyframes avatarGlow {
+    0%, 100% { 
+        box-shadow: 0 0 30px rgba(0, 198, 255, 0.4),
+                    0 0 60px rgba(29, 233, 182, 0.2);
+}
+    50% { 
+        box-shadow: 0 0 50px rgba(0, 198, 255, 0.6),
+                    0 0 100px rgba(29, 233, 182, 0.4);
+    }
+}
+
+.avatar-box:hover img {
+    transform: scale(1.05);
+    border-color: rgba(0, 198, 255, 0.6);
+}
+
+.avatar-box input {
+    margin-top: 15px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 198, 255, 0.3);
+    background: rgba(30, 35, 45, 0.8);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.avatar-box input:hover {
+    background: rgba(40, 45, 55, 0.9);
+    border-color: rgba(0, 198, 255, 0.5);
+    box-shadow: 0 0 10px rgba(0, 198, 255, 0.3);
+}
+
+.info-fields {
+    width: 100%;
+}
+.info-fields label {
+    display: block;
+    font-size: 14px;
+    color: #00c6ff;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    text-shadow: 0 0 8px rgba(0, 198, 255, 0.4);
+}
+.info-fields input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 198, 255, 0.2);
+    background: rgba(30, 35, 45, 0.8);
+    color: #fff;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3),
+                0 0 8px rgba(0, 198, 255, 0.05);
+}
+
+.info-fields input:focus {
+    outline: none;
+    border-color: rgba(0, 198, 255, 0.5);
+    background: rgba(40, 45, 55, 0.9);
+    box-shadow: 0 0 15px rgba(0, 198, 255, 0.3),
+                inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ==================== 右侧编辑区 ==================== */
+.profile-right {
+    background: linear-gradient(135deg, 
+        rgba(20, 25, 35, 0.9),
+        rgba(15, 20, 30, 0.9));
+    border-radius: 20px;
+    padding: 30px 32px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(0, 198, 255, 0.1),
+                inset 0 0 40px rgba(0, 198, 255, 0.05);
+    border: 2px solid rgba(0, 198, 255, 0.15);
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: auto;
+    min-height: auto;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.profile-right:hover {
+    border-color: rgba(0, 198, 255, 0.3);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(0, 198, 255, 0.2),
+                inset 0 0 50px rgba(0, 198, 255, 0.08);
+}
+
+.profile-right label {
+    display: block;
+    margin-top: 24px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #00c6ff;
+    text-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(0, 198, 255, 0.2);
+    position: relative;
+}
+
+.profile-right label::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, #00c6ff, #1de9b6);
+    box-shadow: 0 0 8px rgba(0, 198, 255, 0.8);
+}
+
+/* 获奖经历标签特殊样式 */
+.profile-right label:nth-of-type(2) {
+    margin-top: 20px;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.profile-right textarea {
+    width: 100%;
+    height: 200px;
+    resize: vertical;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 198, 255, 0.2);
+    padding: 14px;
+    font-size: 15px;
+    background: rgba(30, 35, 45, 0.9);
+    color: #fff;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.4),
+                0 0 10px rgba(0, 198, 255, 0.05);
+    transition: all 0.3s ease;
+    line-height: 1.6;
+}
+.profile-right textarea:focus {
+    outline: none;
+    background: rgba(40, 45, 55, 0.95);
+    border-color: rgba(0, 198, 255, 0.5);
+    box-shadow: 0 0 20px rgba(0, 198, 255, 0.4),
+                inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* ==================== 荣誉输入区（已改为 award-field 版） ==================== */
+#awardsList {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* 每一条荣誉输入 */
+.award-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 12px 14px;
+    transition: all 0.25s ease;
+    box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.08),
+                0 2px 8px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.award-field:hover {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.12),
+                0 4px 12px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 输入框组（包含获奖信息、获奖身份和获奖级别） */
+.award-input-group {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+    align-items: center;
+}
+
+/* 输入框部分 */
+.award-field input,
+.award-field .award-text,
+.award-field .award-role,
+.award-field .award-level {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 15px;
+    border: none;
+    border-radius: 6px;
+    background: rgba(30, 35, 45, 0.9);
+    color: #e6ebf5;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+    transition: background 0.3s, box-shadow 0.3s;
+}
+.award-field input:focus,
+.award-field .award-text:focus,
+.award-field .award-role:focus,
+.award-field .award-level:focus {
+    outline: none;
+    background: rgba(45, 52, 65, 0.95);
+    box-shadow: 0 0 10px rgba(0, 120, 255, 0.5),
+                inset 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* 获奖信息输入框（左侧，占更多空间） */
+.award-text {
+    flex: 2;
+}
+
+/* 获奖身份输入框（中间，占较少空间） */
+.award-role {
+    flex: 1;
+    min-width: 80px;
+}
+
+/* 获奖级别下拉框（右侧，占较少空间） */
+.award-level {
+    flex: 1;
+    min-width: 90px;
+    cursor: pointer;
+}
+
+.award-level option {
+    background: rgba(30, 35, 45, 0.95);
+    color: #e6ebf5;
+}
+
+/* 删除按钮样式 */
+.remove-award-btn {
+    flex-shrink: 0;
+}
+
+/* 删除按钮（JS生成的普通button） */
+.award-field button {
+    background: #ff4d4f;
+    border: none;
+    color: #fff;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+.award-field button:hover {
+    background: #ff1f2a;
+    box-shadow: 0 0 10px rgba(255, 75, 80, 0.8);
+    transform: scale(1.05);
+}
+
+/* 添加荣誉按钮 */
+.add-award-btn {
+    background: linear-gradient(135deg, #2d3f57, #3a506b);
+    border: none;
+    color: #fff;
+    border-radius: 8px;
+    padding: 10px 18px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+}
+.add-award-btn:hover {
+    background: linear-gradient(135deg, #3a506b, #4a6b91);
+    box-shadow: 0 0 12px rgba(58, 80, 107, 0.8);
+    transform: translateY(-2px);
+}
+
+/* ==================== 保存按钮 ==================== */
+.save-btn {
+    display: block;
+    margin-top: 30px;
+    padding: 14px 40px;
+    background: linear-gradient(135deg, #00c6ff, #1de9b6);
+    border: none;
+    border-radius: 12px;
+    color: #0b0f19;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 198, 255, 0.4),
+                0 0 30px rgba(29, 233, 182, 0.3);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+}
+
+.save-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent);
+    transition: left 0.5s ease;
+}
+
+.save-btn:hover::before {
+    left: 100%;
+}
+
+.save-btn:hover {
+    background: linear-gradient(135deg, #1de9b6, #00c6ff);
+    box-shadow: 0 8px 30px rgba(0, 198, 255, 0.6),
+                0 0 50px rgba(29, 233, 182, 0.5);
+    transform: translateY(-3px);
+}
+
+.save-btn:active {
+    transform: translateY(-1px);
+}

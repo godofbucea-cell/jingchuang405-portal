@@ -1,0 +1,432 @@
+/* 教程与资源页面样式 */
+
+.tutorials-section {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 80px 3%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 添加装饰性背景元素 */
+.tutorials-section::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(0, 198, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(29, 233, 182, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tutorials-section::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, 
+        transparent 0%, 
+        rgba(0, 198, 255, 0.3) 20%, 
+        rgba(0, 198, 255, 0.5) 50%, 
+        rgba(0, 198, 255, 0.3) 80%, 
+        transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tutorials-section > * {
+    position: relative;
+    z-index: 1;
+}
+
+.tutorials-container {
+    max-width: 1400px;
+    margin: auto;
+    color: #fff;
+    padding: 0 20px;
+}
+
+.tutorial-category {
+    margin-bottom: 60px;
+}
+
+.tutorial-category h2 {
+    font-size: 28px;
+    color: #00c6ff;
+    margin-bottom: 30px;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+    font-weight: 700;
+}
+
+.tutorials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.tutorial-card {
+    background: linear-gradient(135deg, rgba(0, 198, 255, 0.15), rgba(29, 233, 182, 0.15));
+    border: 1px solid rgba(0, 198, 255, 0.3);
+    border-radius: 16px;
+    padding: 25px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.tutorial-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.tutorial-card:hover::before {
+    left: 100%;
+}
+
+.tutorial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 10px 30px rgba(0, 198, 255, 0.3),
+        0 0 20px rgba(29, 233, 182, 0.2);
+    border-color: rgba(0, 198, 255, 0.5);
+    background: linear-gradient(135deg, rgba(0, 198, 255, 0.2), rgba(29, 233, 182, 0.2));
+}
+
+.tutorial-card h3 {
+    color: #00c6ff;
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    text-shadow: 0 0 8px rgba(0, 198, 255, 0.4);
+}
+
+.tutorial-card p {
+    color: #b0c4de;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+.tutorial-card strong {
+    color: #00c6ff;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.tutorial-card ul {
+    margin: 8px 0;
+    padding-left: 20px;
+    color: #b0c4de;
+    list-style: none;
+}
+
+.tutorial-card ul li {
+    margin-bottom: 6px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.tutorial-card ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #1de9b6;
+    font-weight: bold;
+}
+
+.tutorial-card ul li a {
+    color: #1de9b6;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.tutorial-card ul li a:hover {
+    color: #00c6ff;
+    text-shadow: 0 0 8px rgba(0, 198, 255, 0.6);
+    transform: translateX(3px);
+}
+
+/* 下载区特殊样式 */
+.download-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.download-btn-primary,
+.download-btn-secondary {
+    position: relative;
+    overflow: hidden;
+}
+
+.download-btn-primary::before,
+.download-btn-secondary::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.download-btn-primary:hover::before,
+.download-btn-secondary:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.download-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(0, 198, 255, 0.5);
+    background: linear-gradient(135deg, #1de9b6, #00c6ff);
+}
+
+.download-btn-secondary:hover {
+    transform: translateY(-2px);
+    background: rgba(0, 198, 255, 0.25);
+    border-color: rgba(0, 198, 255, 0.6);
+    box-shadow: 0 4px 15px rgba(0, 198, 255, 0.3);
+    color: #1de9b6;
+}
+
+/* 左侧导航栏样式 */
+.tutorials-wrapper {
+    display: flex;
+    max-width: 1600px;
+    margin: auto;
+    gap: 30px;
+    align-items: flex-start;
+    position: relative;
+}
+
+/* 添加装饰性边框 */
+.tutorials-wrapper::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, 
+        transparent 0%, 
+        rgba(29, 233, 182, 0.3) 20%, 
+        rgba(29, 233, 182, 0.5) 50%, 
+        rgba(29, 233, 182, 0.3) 80%, 
+        transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tutorials-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+}
+
+.sidebar-content {
+    background: linear-gradient(135deg, rgba(10, 14, 23, 0.95), rgba(10, 14, 23, 0.9));
+    border: 1px solid rgba(0, 198, 255, 0.3);
+    border-radius: 16px;
+    padding: 20px;
+    position: sticky;
+    top: 100px;
+    box-shadow: 
+        0 4px 20px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(0, 198, 255, 0.1),
+        inset 0 0 20px rgba(0, 198, 255, 0.05);
+    z-index: 10;
+    backdrop-filter: blur(10px);
+}
+
+/* 导航栏装饰效果 */
+.sidebar-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(0, 198, 255, 0.5), 
+        rgba(29, 233, 182, 0.5), 
+        rgba(0, 198, 255, 0.5), 
+        transparent);
+    border-radius: 16px 16px 0 0;
+}
+
+.sidebar-content h3 {
+    color: #00c6ff;
+    margin: 0 0 20px 0;
+    font-size: 20px;
+    text-align: center;
+    text-shadow: 0 0 8px rgba(0, 198, 255, 0.5);
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav .nav-link {
+    display: block;
+    padding: 12px 15px;
+    color: #b0c4de;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar-nav .nav-link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, rgba(0, 198, 255, 0.1), transparent);
+    transition: width 0.3s ease;
+}
+
+.sidebar-nav .nav-link:hover::before {
+    width: 100%;
+}
+
+.sidebar-nav .nav-link:hover {
+    color: #00c6ff;
+    background: rgba(0, 198, 255, 0.1);
+    border-left-color: rgba(0, 198, 255, 0.5);
+    transform: translateX(5px);
+}
+
+.sidebar-nav .nav-link.active {
+    color: #00c6ff;
+    background: rgba(0, 198, 255, 0.15);
+    border-left-color: #00c6ff;
+    box-shadow: 0 0 10px rgba(0, 198, 255, 0.2);
+    font-weight: 600;
+}
+
+/* 内容区域切换 */
+.tutorials-content {
+    flex: 1;
+    color: #fff;
+    min-width: 0; /* 防止flex子元素溢出 */
+    position: relative;
+    z-index: 1;
+}
+
+.content-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.content-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .tutorials-wrapper {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .tutorials-sidebar {
+        width: 100%;
+        position: relative;
+        z-index: 10;
+    }
+    
+    .sidebar-content {
+        position: relative;
+        top: 0;
+        z-index: 10;
+    }
+    
+    .sidebar-nav {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .sidebar-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        width: 100%;
+    }
+    
+    .sidebar-nav .nav-link {
+        flex: 1;
+        min-width: 150px;
+        text-align: center;
+        margin-bottom: 0;
+    }
+    
+    .tutorials-content {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .tutorials-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .tutorial-category h2 {
+        font-size: 24px;
+    }
+    
+    .download-card {
+        padding: 20px;
+    }
+    
+    .sidebar-nav ul {
+        flex-direction: column;
+    }
+    
+    .sidebar-nav .nav-link {
+        width: 100%;
+    }
+}
+
+
+
+
+
+

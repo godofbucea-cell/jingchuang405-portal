@@ -1,0 +1,444 @@
+/* ========== 团队成员管理 ========== */
+
+.adm-mem {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 统计条 */
+.adm-mem-stats {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, 1fr);
+  gap: 12px;
+}
+
+.adm-mem-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.adm-mem-stat:hover {
+  border-color: color-mix(in srgb, var(--stat-color, #00c6ff) 30%, transparent);
+}
+
+.adm-mem-stat--active {
+  border-color: var(--stat-color, #00c6ff);
+  background: color-mix(in srgb, var(--stat-color, #00c6ff) 6%, rgba(0, 0, 0, 0.3));
+}
+
+.adm-mem-stat--main {
+  cursor: default;
+  background: rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.adm-mem-stat--main:hover {
+  transform: none;
+}
+
+.adm-mem-stat-icon {
+  display: none;
+}
+
+.adm-mem-stat-num {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--adm-text);
+  line-height: 1.1;
+}
+
+.adm-mem-stat-label {
+  font-size: 12px;
+  color: var(--adm-muted);
+}
+
+/* 工具栏 */
+.adm-mem-toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.adm-mem-search {
+  flex: 1;
+  min-width: 200px;
+  max-width: 360px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--adm-border);
+  background: rgba(0, 0, 0, 0.3);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.adm-mem-search:focus-within {
+  border-color: var(--adm-accent);
+  box-shadow: 0 0 0 3px rgba(0, 198, 255, 0.12);
+}
+
+.adm-mem-search-icon {
+  display: none;
+}
+
+.adm-mem-search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--adm-text);
+  padding: 12px 0;
+  font: inherit;
+  outline: none;
+}
+
+.adm-mem-search input::placeholder {
+  color: var(--adm-muted);
+}
+
+/* 添加表单 */
+.adm-mem-form-panel {
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--adm-border);
+  background: rgba(12, 16, 26, 0.95);
+}
+
+.adm-mem-form-panel h3 {
+  margin: 0 0 20px;
+  font-size: 16px;
+  color: var(--adm-accent);
+}
+
+.adm-mem-form {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.adm-mem-form-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.adm-mem-upload-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px dashed var(--adm-border);
+  color: var(--adm-accent);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.adm-mem-upload-btn:hover {
+  background: rgba(0, 198, 255, 0.08);
+  border-color: var(--adm-accent);
+}
+
+.adm-mem-form-fields {
+  display: grid;
+  gap: 14px;
+}
+
+.adm-mem-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.adm-mem-form-fields label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--adm-muted);
+}
+
+.adm-mem-form-fields input,
+.adm-mem-form-fields select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--adm-border);
+  background: var(--adm-bg);
+  color: var(--adm-text);
+  font: inherit;
+  transition: border-color 0.2s;
+}
+
+.adm-mem-form-fields input:focus,
+.adm-mem-form-fields select:focus {
+  outline: none;
+  border-color: var(--adm-accent);
+}
+
+.adm-mem-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+/* 分区标题 */
+.adm-mem-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 0 0 10px 12px;
+  border-left: 3px solid var(--adm-accent);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.adm-mem-section-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.adm-mem-count {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--adm-muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* 卡片网格 */
+.adm-mem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.adm-mem-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.adm-mem-section + .adm-mem-section {
+  margin-top: 28px;
+}
+
+/* 成员卡片 */
+.adm-mem-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(12, 16, 26, 0.85);
+  overflow: hidden;
+  transition: transform 0.22s ease, border-color 0.22s, box-shadow 0.22s;
+}
+
+.adm-mem-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.adm-mem-card-glow {
+  display: none;
+}
+
+.adm-mem-card-top {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+}
+
+.adm-mem-name {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--adm-text);
+}
+
+.adm-mem-role {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--adm-muted);
+}
+
+.adm-mem-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.adm-mem-tag {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tag-color, #00c6ff) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tag-color, #00c6ff) 35%, transparent);
+  color: color-mix(in srgb, var(--tag-color, #00c6ff) 90%, white);
+}
+
+.adm-mem-tag--muted {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--adm-muted);
+}
+
+.adm-mem-bio {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--adm-muted);
+  position: relative;
+  z-index: 1;
+}
+
+.adm-mem-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.adm-mem-btn {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.adm-mem-btn:active {
+  transform: scale(0.98);
+}
+
+.adm-mem-btn--primary {
+  background: linear-gradient(135deg, var(--adm-accent), var(--adm-accent-2));
+  color: #0b0f19;
+}
+
+.adm-mem-btn--ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--adm-muted);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.adm-mem-btn--ghost:hover {
+  color: #ff8a8a;
+  border-color: rgba(255, 107, 107, 0.35);
+}
+
+/* 头像 */
+.adm-mem-avatar {
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.adm-mem-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.adm-mem-avatar-fallback {
+  font-weight: 700;
+  color: var(--adm-accent);
+}
+
+.adm-mem-avatar--md {
+  width: 48px;
+  height: 48px;
+  font-size: 18px;
+}
+
+.adm-mem-avatar--lg {
+  width: 64px;
+  height: 64px;
+  font-size: 24px;
+}
+
+.adm-mem-avatar--xl {
+  width: 88px;
+  height: 88px;
+  font-size: 32px;
+}
+
+/* 空状态 & 骨架 */
+.adm-mem-empty {
+  text-align: center;
+  padding: 60px 24px;
+  border-radius: 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  color: var(--adm-muted);
+}
+
+.adm-mem-empty-icon {
+  display: none;
+}
+
+.adm-mem-card--skeleton {
+  min-height: 180px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: adm-mem-shimmer 1.2s infinite;
+  border-color: transparent;
+}
+
+@keyframes adm-mem-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .adm-mem-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .adm-mem-stat--main {
+    grid-column: 1 / -1;
+  }
+
+  .adm-mem-form {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-mem-field-row {
+    grid-template-columns: 1fr;
+  }
+}

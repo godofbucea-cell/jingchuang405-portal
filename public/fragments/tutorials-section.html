@@ -1,0 +1,444 @@
+﻿    <section class="tutorials-section">
+        <div class="tutorials-wrapper">
+            
+            <!-- 左侧导航栏 -->
+            <aside class="tutorials-sidebar">
+                <div class="sidebar-content">
+                    <h3 style="color: #00c6ff; margin: 0 0 20px 0; font-size: 20px; text-align: center; text-shadow: 0 0 8px rgba(0,198,255,0.5);">导航菜单</h3>
+                    <nav class="sidebar-nav">
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li>
+                                <a href="#" class="nav-link active" data-section="downloads" onclick="switchTutorialSection('downloads'); return false;">
+                                    <span style="margin-right: 10px;">📥</span>软件下载区
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="nav-link" data-section="tutorials" onclick="switchTutorialSection('tutorials'); return false;">
+                                    <span style="margin-right: 10px;">📚</span>教程资源
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- 右侧内容区 -->
+            <div class="tutorials-content">
+                
+                <!-- 📥 软件下载区 -->
+                <div id="downloadsSection" class="content-section active">
+                    <div class="tutorials-container">
+                        <div class="tutorial-category" style="margin-bottom: 60px;">
+                            <h2 style="font-size: 28px; color: #00c6ff; margin-bottom: 30px; text-align: center; text-shadow: 0 0 10px rgba(0,198,255,0.5);">
+                                📥 软件下载区
+                            </h2>
+                            <div class="tutorials-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 30px;">
+                                <div class="tutorial-card download-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.2), rgba(29,233,182,0.2)); border: 2px solid rgba(0,198,255,0.4); border-radius: 16px; padding: 30px; transition: transform 0.3s, box-shadow 0.3s; position: relative;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                                        <div style="font-size: 48px; margin-right: 15px; filter: drop-shadow(0 0 8px rgba(0,198,255,0.5));">🔧</div>
+                                        <div>
+                                            <h3 style="color: #00c6ff; margin: 0; font-size: 24px; font-weight: 700; text-shadow: 0 0 8px rgba(0,198,255,0.4);">SolidWorks 2025</h3>
+                                            <p style="color: #1de9b6; margin: 5px 0 0 0; font-size: 12px; opacity: 0.9;">专业三维CAD设计软件</p>
+                                        </div>
+                                    </div>
+                                    <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 20px; font-size: 15px;">
+                                        专业的三维CAD设计软件，广泛应用于机械设计、产品开发、工程分析等领域。
+                                    </p>
+                                    <div style="margin-bottom: 20px; padding: 15px; background: rgba(0, 0, 0, 0.3); border-radius: 8px; border-left: 3px solid #00c6ff;">
+                                        <p style="color: #e0e6f0; margin: 0 0 10px 0; font-size: 14px;">
+                                            <strong style="color: #00c6ff;">📦 下载方式：</strong>
+                                        </p>
+                                        <p style="color: #b0c4de; margin: 0 0 8px 0; font-size: 14px; line-height: 1.6;">
+                                            通过百度网盘提取下载安装包
+                                        </p>
+                                        <p style="color: #b0c4de; margin: 0; font-size: 13px; opacity: 0.8;">
+                                            需要其他软件可联系客服
+                                        </p>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                                        <a href="https://pan.baidu.com/s/1U8oPpsCr5V-UWVAg0H6H4A?pwd=1234" target="_blank" rel="noopener noreferrer"
+                                           class="download-btn-primary"
+                                           style="display: inline-block; padding: 14px 24px; background: linear-gradient(135deg, #00c6ff, #1de9b6); color: #0b0f19; text-decoration: none; border-radius: 8px; font-weight: 600; text-align: center; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0, 198, 255, 0.3); position: relative; overflow: hidden;">
+                                            <span style="position: relative; z-index: 1;">📥 百度网盘下载 (提取码: 1234)</span>
+                                        </a>
+                                        <a href="https://www.yuque.com/lqrj/otg5t4/fdpx73k0cdubi3tk?singleDoc#%E3%80%8ASolidWorks2025%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B%E3%80%8B" target="_blank" rel="noopener noreferrer"
+                                           class="download-btn-secondary"
+                                           style="display: inline-block; padding: 14px 24px; background: rgba(0, 198, 255, 0.15); color: #00c6ff; text-decoration: none; border: 1px solid rgba(0, 198, 255, 0.4); border-radius: 8px; font-weight: 600; text-align: center; transition: all 0.3s ease; position: relative; overflow: hidden;">
+                                            <span style="position: relative; z-index: 1;">📖 点击查看安装教程</span>
+                                        </a>
+                                    </div>
+                                </div>
+                                
+                                <!-- 嘉立创EDA下载卡片 -->
+                                <div class="tutorial-card download-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.2), rgba(29,233,182,0.2)); border: 2px solid rgba(0,198,255,0.4); border-radius: 16px; padding: 30px; transition: transform 0.3s, box-shadow 0.3s; position: relative;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                                        <div style="font-size: 48px; margin-right: 15px; filter: drop-shadow(0 0 8px rgba(0,198,255,0.5));">⚡</div>
+                                        <div>
+                                            <h3 style="color: #00c6ff; margin: 0; font-size: 24px; font-weight: 700; text-shadow: 0 0 8px rgba(0,198,255,0.4);">嘉立创EDA</h3>
+                                            <p style="color: #1de9b6; margin: 5px 0 0 0; font-size: 12px; opacity: 0.9;">专业PCB设计软件</p>
+                                        </div>
+                                    </div>
+                                    <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 20px; font-size: 15px;">
+                                        国产优秀的PCB设计工具，支持原理图设计、PCB布局、3D预览等功能，适合电子设计竞赛和项目开发。
+                                    </p>
+                                    <div style="margin-bottom: 20px; padding: 15px; background: rgba(0, 0, 0, 0.3); border-radius: 8px; border-left: 3px solid #1de9b6;">
+                                        <p style="color: #e0e6f0; margin: 0 0 10px 0; font-size: 14px;">
+                                            <strong style="color: #1de9b6;">📦 下载方式：</strong>
+                                        </p>
+                                        <p style="color: #b0c4de; margin: 0 0 8px 0; font-size: 14px; line-height: 1.6;">
+                                            官方下载，支持Windows、Mac、Linux多平台
+                                        </p>
+                                        <p style="color: #b0c4de; margin: 0; font-size: 13px; opacity: 0.8;">
+                                            免费使用，功能强大
+                                        </p>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                                        <a href="https://lceda.cn/page/download?src=index" target="_blank" rel="noopener noreferrer"
+                                           class="download-btn-primary"
+                                           style="display: inline-block; padding: 14px 24px; background: linear-gradient(135deg, #00c6ff, #1de9b6); color: #0b0f19; text-decoration: none; border-radius: 8px; font-weight: 600; text-align: center; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0, 198, 255, 0.3); position: relative; overflow: hidden;">
+                                            <span style="position: relative; z-index: 1;">📥 官方下载</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 📚 教程资源区 -->
+                <div id="tutorialsSection" class="content-section">
+                    <div class="tutorials-container">
+                        <!-- 编程语言与基础 -->
+            <div class="tutorial-category" style="margin-bottom: 60px;">
+                <h2 style="font-size: 28px; color: #00c6ff; margin-bottom: 30px; text-align: center; text-shadow: 0 0 10px rgba(0,198,255,0.5);">
+                    💻 编程语言与基础
+                </h2>
+                <div class="tutorials-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">Python 编程基础</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">从零开始学习Python，掌握语法、数据结构、面向对象编程等核心概念。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://www.runoob.com/python3/python3-tutorial.html" target="_blank" style="color: #1de9b6;">菜鸟教程 Python3</a></li>
+                                <li><a href="https://docs.python.org/zh-cn/3/" target="_blank" style="color: #1de9b6;">Python 官方文档</a></li>
+                                <li><a href="https://github.com/jackfrued/Python-100-Days" target="_blank" style="color: #1de9b6;">Python 100天从新手到大师</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">C/C++ 嵌入式开发</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">学习C/C++在嵌入式系统中的应用，掌握指针、内存管理等核心技能。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://www.runoob.com/cprogramming/c-tutorial.html" target="_blank" style="color: #1de9b6;">C语言教程</a></li>
+                                <li><a href="https://en.cppreference.com/w/" target="_blank" style="color: #1de9b6;">C++ 参考手册</a></li>
+                                <li><a href="https://github.com/0voice/cpp_new_features" target="_blank" style="color: #1de9b6;">C++ 新特性学习</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">JavaScript 前端开发</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">学习现代JavaScript、ES6+、Node.js等，掌握前后端开发技能。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://developer.mozilla.org/zh-CN/docs/Web/JavaScript" target="_blank" style="color: #1de9b6;">MDN JavaScript 指南</a></li>
+                                <li><a href="https://es6.ruanyifeng.com/" target="_blank" style="color: #1de9b6;">ES6 入门教程</a></li>
+                                <li><a href="https://nodejs.org/zh-cn/docs/" target="_blank" style="color: #1de9b6;">Node.js 官方文档</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 硬件开发 -->
+            <div class="tutorial-category" style="margin-bottom: 60px;">
+                <h2 style="font-size: 28px; color: #00c6ff; margin-bottom: 30px; text-align: center; text-shadow: 0 0 10px rgba(0,198,255,0.5);">
+                    🔧 硬件开发与嵌入式
+                </h2>
+                <div class="tutorials-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">Arduino 开发入门</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">从零开始学习Arduino，掌握传感器控制、电机驱动、通信协议等实用技能。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://www.arduino.cc/en/Tutorial/HomePage" target="_blank" style="color: #1de9b6;">Arduino 官方教程</a></li>
+                                <li><a href="https://www.arduino.cc/reference/en/" target="_blank" style="color: #1de9b6;">Arduino 参考手册</a></li>
+                                <li><a href="https://github.com/rwaldron/johnny-five" target="_blank" style="color: #1de9b6;">Johnny-Five (JS控制Arduino)</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">STM32 嵌入式开发</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">学习STM32微控制器开发，掌握HAL库、定时器、中断、通信接口等高级应用。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://www.st.com/zh/embedded-software/stm32cube-mcu-packages.html" target="_blank" style="color: #1de9b6;">STM32Cube 开发工具</a></li>
+                                <li><a href="https://github.com/STMicroelectronics/STM32CubeF4" target="_blank" style="color: #1de9b6;">STM32Cube HAL库</a></li>
+                                <li><a href="https://www.stmcu.org.cn/" target="_blank" style="color: #1de9b6;">STM32 中文社区</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">树莓派 (Raspberry Pi)</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">学习树莓派的使用，掌握Linux系统、GPIO控制、传感器接口等应用开发。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://www.raspberrypi.org/documentation/" target="_blank" style="color: #1de9b6;">树莓派官方文档</a></li>
+                                <li><a href="https://github.com/raspberrypi" target="_blank" style="color: #1de9b6;">树莓派 GitHub</a></li>
+                                <li><a href="https://pinout.xyz/" target="_blank" style="color: #1de9b6;">GPIO 引脚图</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 机器人开发 -->
+            <div class="tutorial-category" style="margin-bottom: 60px;">
+                <h2 style="font-size: 28px; color: #00c6ff; margin-bottom: 30px; text-align: center; text-shadow: 0 0 10px rgba(0,198,255,0.5);">
+                    🤖 机器人开发框架
+                </h2>
+                <div class="tutorials-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">ROS (Robot Operating System)</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">学习机器人操作系统ROS，掌握节点通信、话题订阅、服务调用等核心概念。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="http://wiki.ros.org/cn" target="_blank" style="color: #1de9b6;">ROS 中文Wiki</a></li>
+                                <li><a href="http://wiki.ros.org/ROS/Tutorials" target="_blank" style="color: #1de9b6;">ROS 官方教程</a></li>
+                                <li><a href="https://github.com/ros/ros" target="_blank" style="color: #1de9b6;">ROS GitHub</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">OpenCV 计算机视觉</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">学习OpenCV图像处理，掌握图像识别、目标检测、特征提取等视觉算法。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://opencv.org/" target="_blank" style="color: #1de9b6;">OpenCV 官网</a></li>
+                                <li><a href="https://docs.opencv.org/" target="_blank" style="color: #1de9b6;">OpenCV 文档</a></li>
+                                <li><a href="https://github.com/opencv/opencv" target="_blank" style="color: #1de9b6;">OpenCV GitHub</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">机器人运动控制</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">学习PID控制、路径规划、运动学建模等机器人控制算法与实践。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://github.com/AtsushiSakai/PythonRobotics" target="_blank" style="color: #1de9b6;">Python Robotics 算法库</a></li>
+                                <li><a href="https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python" target="_blank" style="color: #1de9b6;">卡尔曼滤波教程</a></li>
+                                <li><a href="https://github.com/AtsushiSakai/PythonRobotics" target="_blank" style="color: #1de9b6;">路径规划算法</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                <!-- 开发工具与平台 -->
+            <div class="tutorial-category" style="margin-bottom: 60px;">
+                <h2 style="font-size: 28px; color: #00c6ff; margin-bottom: 30px; text-align: center; text-shadow: 0 0 10px rgba(0,198,255,0.5);">
+                    🛠️ 开发工具与平台
+                </h2>
+                <div class="tutorials-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">Git 版本控制</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">掌握Git版本控制，学习分支管理、合并策略、协作开发等实用技能。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://git-scm.com/book/zh/v2" target="_blank" style="color: #1de9b6;">Pro Git 中文版</a></li>
+                                <li><a href="https://github.com/git/git" target="_blank" style="color: #1de9b6;">Git 官方仓库</a></li>
+                                <li><a href="https://learngitbranching.js.org/?locale=zh_CN" target="_blank" style="color: #1de9b6;">Learn Git Branching (交互式)</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">Docker 容器化</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">学习Docker容器技术，掌握镜像构建、容器编排、部署实践等技能。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://docs.docker.com/" target="_blank" style="color: #1de9b6;">Docker 官方文档</a></li>
+                                <li><a href="https://github.com/docker/awesome-docker" target="_blank" style="color: #1de9b6;">Awesome Docker</a></li>
+                                <li><a href="https://www.docker.com/products/docker-desktop" target="_blank" style="color: #1de9b6;">Docker Desktop</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">Linux 系统管理</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">学习Linux命令行、系统配置、服务管理、网络配置等运维技能。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://www.linux.org/" target="_blank" style="color: #1de9b6;">Linux.org 官方</a></li>
+                                <li><a href="https://github.com/jlevy/the-art-of-command-line" target="_blank" style="color: #1de9b6;">命令行艺术</a></li>
+                                <li><a href="https://www.ubuntu.com/" target="_blank" style="color: #1de9b6;">Ubuntu 官方</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 竞赛资源 -->
+            <div class="tutorial-category" style="margin-bottom: 60px;">
+                <h2 style="font-size: 28px; color: #00c6ff; margin-bottom: 30px; text-align: center; text-shadow: 0 0 10px rgba(0,198,255,0.5);">
+                    🏆 竞赛资源与题库
+                </h2>
+                <div class="tutorials-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">算法竞赛 (ACM/ICPC)</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">学习数据结构与算法，掌握动态规划、图论、字符串等算法知识。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://www.luogu.com.cn/" target="_blank" style="color: #1de9b6;">洛谷在线评测</a></li>
+                                <li><a href="https://leetcode.cn/" target="_blank" style="color: #1de9b6;">LeetCode 中文站</a></li>
+                                <li><a href="https://oi-wiki.org/" target="_blank" style="color: #1de9b6;">OI Wiki 算法竞赛</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">机器人竞赛资源</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">收集各类机器人竞赛的题目、解决方案、技术文档等实用资源。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://www.robomaster.com/" target="_blank" style="color: #1de9b6;">RoboMaster 官网</a></li>
+                                <li><a href="https://www.robocup.org/" target="_blank" style="color: #1de9b6;">RoboCup 官网</a></li>
+                                <li><a href="https://github.com/search?q=robotics+competition" target="_blank" style="color: #1de9b6;">GitHub 竞赛项目</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">电子设计竞赛</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">学习电路设计、PCB制作、信号处理等电子设计竞赛相关知识。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://www.nuedc-training.com.cn/" target="_blank" style="color: #1de9b6;">全国大学生电子设计竞赛</a></li>
+                                <li><a href="https://www.altium.com/" target="_blank" style="color: #1de9b6;">Altium Designer (PCB设计)</a></li>
+                                <li><a href="https://www.kicad.org/" target="_blank" style="color: #1de9b6;">KiCad 开源EDA</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 实用工具库 -->
+            <div class="tutorial-category" style="margin-bottom: 60px;">
+                <h2 style="font-size: 28px; color: #00c6ff; margin-bottom: 30px; text-align: center; text-shadow: 0 0 10px rgba(0,198,255,0.5);">
+                    📚 实用工具库与框架
+                </h2>
+                <div class="tutorials-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">NumPy & Pandas</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">Python科学计算核心库，用于数据分析、数值计算、数据处理等场景。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://numpy.org/doc/stable/" target="_blank" style="color: #1de9b6;">NumPy 官方文档</a></li>
+                                <li><a href="https://pandas.pydata.org/docs/" target="_blank" style="color: #1de9b6;">Pandas 官方文档</a></li>
+                                <li><a href="https://github.com/pandas-dev/pandas" target="_blank" style="color: #1de9b6;">Pandas GitHub</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">TensorFlow & PyTorch</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">深度学习框架，用于神经网络训练、模型部署、AI应用开发。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://www.tensorflow.org/" target="_blank" style="color: #1de9b6;">TensorFlow 官网</a></li>
+                                <li><a href="https://pytorch.org/" target="_blank" style="color: #1de9b6;">PyTorch 官网</a></li>
+                                <li><a href="https://github.com/pytorch/pytorch" target="_blank" style="color: #1de9b6;">PyTorch GitHub</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">Express & Node.js</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">后端开发框架，用于构建RESTful API、Web服务器、实时应用等。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://expressjs.com/zh-cn/" target="_blank" style="color: #1de9b6;">Express 中文文档</a></li>
+                                <li><a href="https://nodejs.org/zh-cn/docs/" target="_blank" style="color: #1de9b6;">Node.js 官方文档</a></li>
+                                <li><a href="https://github.com/expressjs/express" target="_blank" style="color: #1de9b6;">Express GitHub</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 学习社区 -->
+            <div class="tutorial-category" style="margin-bottom: 60px;">
+                <h2 style="font-size: 28px; color: #00c6ff; margin-bottom: 30px; text-align: center; text-shadow: 0 0 10px rgba(0,198,255,0.5);">
+                    🌐 学习社区与平台
+                </h2>
+                <div class="tutorials-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">GitHub 开源社区</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">全球最大的代码托管平台，发现优秀的开源项目，参与协作开发。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://github.com/explore" target="_blank" style="color: #1de9b6;">GitHub Explore</a></li>
+                                <li><a href="https://github.com/trending" target="_blank" style="color: #1de9b6;">GitHub Trending</a></li>
+                                <li><a href="https://github.com/topics" target="_blank" style="color: #1de9b6;">GitHub Topics</a></li>
+                            </ul>
+                        </div>
+                </div>
+
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">Stack Overflow</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">全球最大的编程问答社区，遇到问题可以在这里找到答案或提问。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://stackoverflow.com/" target="_blank" style="color: #1de9b6;">Stack Overflow 官网</a></li>
+                                <li><a href="https://stackoverflow.com/questions/tagged/python" target="_blank" style="color: #1de9b6;">Python 标签</a></li>
+                                <li><a href="https://stackoverflow.com/questions/tagged/arduino" target="_blank" style="color: #1de9b6;">Arduino 标签</a></li>
+                            </ul>
+                        </div>
+                </div>
+
+                    <div class="tutorial-card" style="background: linear-gradient(135deg, rgba(0,198,255,0.15), rgba(29,233,182,0.15)); border: 1px solid rgba(0,198,255,0.3); border-radius: 16px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s;">
+                        <h3 style="color: #00c6ff; margin-top: 0; margin-bottom: 12px; font-size: 20px;">CSDN & 博客园</h3>
+                        <p style="color: #b0c4de; line-height: 1.6; margin-bottom: 15px;">中文技术社区，丰富的技术文章、教程、经验分享等学习资源。</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: #00c6ff;">推荐资源：</strong>
+                            <ul style="margin: 8px 0; padding-left: 20px; color: #b0c4de;">
+                                <li><a href="https://www.csdn.net/" target="_blank" style="color: #1de9b6;">CSDN 博客</a></li>
+                                <li><a href="https://www.cnblogs.com/" target="_blank" style="color: #1de9b6;">博客园</a></li>
+                                <li><a href="https://www.jianshu.com/" target="_blank" style="color: #1de9b6;">简书 技术</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+

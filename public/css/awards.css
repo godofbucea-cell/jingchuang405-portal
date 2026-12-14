@@ -1,0 +1,2105 @@
+/* ================================
+   赛事与荣誉页面样式
+   ================================ */
+
+.awards-section {
+    min-height: 80vh;
+    padding: 80px 5%;
+}
+
+.awards-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.awards-container > h2 {
+    font-size: 36px;
+    color: #00c6ff;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 0 12px rgba(0, 198, 255, 0.6);
+}
+
+.awards-container > p {
+    text-align: center;
+    color: #a0aec0;
+    font-size: 18px;
+    margin-bottom: 50px;
+}
+
+/* 加载和错误状态 */
+.loading,
+.no-data,
+.error {
+    text-align: center;
+    padding: 60px 20px;
+    color: #a0aec0;
+    font-size: 18px;
+}
+
+.error {
+    color: #ff6b6b;
+}
+
+/* 全局统计面板 */
+.global-stats-panel {
+    background: linear-gradient(135deg, rgba(15, 20, 30, 0.95), rgba(10, 15, 25, 0.95));
+    border-radius: 24px;
+    padding: 50px 40px;
+    margin-bottom: 50px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5),
+                0 0 60px rgba(0, 198, 255, 0.1),
+                inset 0 0 60px rgba(0, 198, 255, 0.05);
+    border: 2px solid rgba(0, 198, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.global-stats-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(0, 198, 255, 0.1), 
+        transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.global-stats-panel::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, 
+        rgba(0, 198, 255, 0.1) 0%, 
+        rgba(255, 107, 107, 0.05) 30%,
+        rgba(255, 215, 0, 0.05) 60%,
+        transparent 100%);
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.global-stats-header {
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.global-stats-title {
+    font-size: 36px;
+    color: #00c6ff;
+    margin: 0 0 10px 0;
+    text-shadow: 0 0 20px rgba(0, 198, 255, 0.8),
+                 0 0 40px rgba(0, 198, 255, 0.4);
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    0% { text-shadow: 0 0 20px rgba(0, 198, 255, 0.8), 0 0 40px rgba(0, 198, 255, 0.4); }
+    100% { text-shadow: 0 0 30px rgba(0, 198, 255, 1), 0 0 60px rgba(0, 198, 255, 0.6); }
+}
+
+.global-stats-subtitle {
+    font-size: 16px;
+    color: #a0aec0;
+    letter-spacing: 2px;
+}
+
+.global-stats-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.global-stat-card {
+    background: rgba(20, 25, 35, 0.8);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid transparent;
+    backdrop-filter: blur(10px);
+}
+
+.global-stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 20px;
+    padding: 2px;
+    background: linear-gradient(135deg, 
+        rgba(0, 198, 255, 0.3),
+        rgba(255, 107, 107, 0.3),
+        rgba(255, 215, 0, 0.3),
+        rgba(192, 192, 192, 0.3));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.global-stat-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.global-stat-card:hover::before {
+    opacity: 1;
+    animation: borderRotate 3s linear infinite;
+}
+
+@keyframes borderRotate {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+.global-stat-total {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, 
+        rgba(0, 198, 255, 0.15),
+        rgba(29, 233, 182, 0.15));
+    border-color: rgba(0, 198, 255, 0.4);
+}
+
+.global-stat-international {
+    border-color: rgba(255, 107, 107, 0.4);
+    box-shadow: 0 8px 30px rgba(255, 107, 107, 0.2);
+}
+
+.global-stat-international:hover {
+    box-shadow: 0 15px 50px rgba(255, 107, 107, 0.4);
+}
+
+.global-stat-national {
+    border-color: rgba(255, 215, 0, 0.4);
+    box-shadow: 0 8px 30px rgba(255, 215, 0, 0.2);
+}
+
+.global-stat-national:hover {
+    box-shadow: 0 15px 50px rgba(255, 215, 0, 0.4);
+}
+
+.global-stat-provincial {
+    border-color: rgba(192, 192, 192, 0.4);
+    box-shadow: 0 8px 30px rgba(192, 192, 192, 0.2);
+}
+
+.global-stat-provincial:hover {
+    box-shadow: 0 15px 50px rgba(192, 192, 192, 0.4);
+}
+
+.global-stat-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 15px currentColor);
+    animation: iconFloat 3s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+.global-stat-total .global-stat-icon {
+    color: #00c6ff;
+    animation: iconFloat 3s ease-in-out infinite, iconPulse 2s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+    0%, 100% { filter: drop-shadow(0 0 15px #00c6ff); }
+    50% { filter: drop-shadow(0 0 30px #00c6ff) drop-shadow(0 0 45px #1de9b6); }
+}
+
+.global-stat-international .global-stat-icon {
+    color: #ff6b6b;
+}
+
+.global-stat-national .global-stat-icon {
+    color: #ffd700;
+}
+
+.global-stat-provincial .global-stat-icon {
+    color: #c0c0c0;
+}
+
+.global-stat-software {
+    border-color: rgba(138, 43, 226, 0.4);
+    box-shadow: 0 8px 30px rgba(138, 43, 226, 0.2);
+}
+
+.global-stat-software:hover {
+    box-shadow: 0 15px 50px rgba(138, 43, 226, 0.4);
+}
+
+.global-stat-software .global-stat-icon {
+    color: #8a2be2;
+}
+
+.global-stat-software .global-stat-value {
+    color: #8a2be2;
+    text-shadow: 0 0 25px rgba(138, 43, 226, 0.8);
+}
+
+.global-stat-patent {
+    border-color: rgba(0, 191, 255, 0.4);
+    box-shadow: 0 8px 30px rgba(0, 191, 255, 0.2);
+}
+
+.global-stat-patent:hover {
+    box-shadow: 0 15px 50px rgba(0, 191, 255, 0.4);
+}
+
+.global-stat-copyright .global-stat-icon {
+    color: #00c6ff;
+}
+
+.global-stat-copyright .global-stat-value {
+    color: #00c6ff;
+    text-shadow: 0 0 25px rgba(0, 198, 255, 0.8);
+}
+
+.global-stat-patent .global-stat-icon {
+    color: #ffc107;
+}
+
+.global-stat-patent .global-stat-value {
+    color: #ffc107;
+    text-shadow: 0 0 25px rgba(255, 193, 7, 0.8);
+}
+
+.global-stat-info {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.global-stat-label {
+    font-size: 1rem;
+    color: #a0aec0;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.global-stat-value {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 8px;
+    font-family: 'Arial', sans-serif;
+}
+
+.global-stat-total .global-stat-value {
+    color: #00c6ff;
+    text-shadow: 0 0 30px rgba(0, 198, 255, 0.8),
+                 0 0 60px rgba(0, 198, 255, 0.4);
+    background: linear-gradient(135deg, #00c6ff, #1de9b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: valueGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes valueGlow {
+    0% { filter: brightness(1); }
+    100% { filter: brightness(1.3); }
+}
+
+.global-stat-international .global-stat-value {
+    color: #ff6b6b;
+    text-shadow: 0 0 25px rgba(255, 107, 107, 0.8);
+}
+
+.global-stat-national .global-stat-value {
+    color: #ffd700;
+    text-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+}
+
+.global-stat-provincial .global-stat-value {
+    color: #c0c0c0;
+    text-shadow: 0 0 25px rgba(192, 192, 192, 0.8);
+}
+
+.global-stat-unit {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 5px;
+}
+
+.global-stat-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.global-stat-particles::before,
+.global-stat-particles::after {
+    content: '✨';
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.6;
+    animation: particleFloat 4s ease-in-out infinite;
+}
+
+.global-stat-particles::before {
+    top: 20%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.global-stat-particles::after {
+    top: 60%;
+    right: 20%;
+    animation-delay: 2s;
+}
+
+@keyframes particleFloat {
+    0%, 100% { 
+        transform: translate(0, 0) scale(1);
+        opacity: 0.6;
+    }
+    50% { 
+        transform: translate(20px, -30px) scale(1.2);
+        opacity: 1;
+    }
+}
+
+.global-stat-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.global-stat-international .global-stat-glow {
+    background: radial-gradient(circle, rgba(255, 107, 107, 0.4), transparent);
+}
+
+.global-stat-national .global-stat-glow {
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.4), transparent);
+}
+
+.global-stat-provincial .global-stat-glow {
+    background: radial-gradient(circle, rgba(192, 192, 192, 0.4), transparent);
+}
+
+.global-stat-card:hover .global-stat-glow {
+    opacity: 1;
+    animation: glowPulse 2s ease infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.4;
+    }
+    50% { 
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0.1;
+    }
+}
+
+/* 软著和专利部分 */
+.ip-section {
+    margin-top: 80px;
+    padding: 40px 0;
+}
+
+.ip-section-title {
+    font-size: 32px;
+    color: #00c6ff;
+    text-align: center;
+    margin-bottom: 15px;
+    text-shadow: 0 0 12px rgba(0, 198, 255, 0.6);
+}
+
+.ip-section-subtitle {
+    text-align: center;
+    color: #a0aec0;
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+
+.ip-category {
+    margin-bottom: 50px;
+}
+
+.ip-category-title {
+    font-size: 24px;
+    color: #00c6ff;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(0, 198, 255, 0.3);
+}
+
+.ip-items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+.ip-item-card {
+    background: rgba(20, 25, 35, 0.8);
+    border-radius: 16px;
+    padding: 25px;
+    border: 2px solid rgba(0, 198, 255, 0.2);
+    transition: all 0.3s ease;
+    display: flex;
+    gap: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.ip-item-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 198, 255, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 198, 255, 0.2);
+}
+
+.ip-item-icon {
+    font-size: 3rem;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 10px currentColor);
+}
+
+.ip-item-content {
+    flex: 1;
+}
+
+.ip-item-name {
+    font-size: 20px;
+    color: #e0e6f0;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.ip-item-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.ip-item-type-invention {
+    background: rgba(255, 107, 107, 0.2);
+    color: #ff6b6b;
+    border: 1px solid rgba(255, 107, 107, 0.4);
+}
+
+.ip-item-type-utility {
+    background: rgba(255, 215, 0, 0.2);
+    color: #ffd700;
+    border: 1px solid rgba(255, 215, 0, 0.4);
+}
+
+.ip-item-type-design {
+    background: rgba(138, 43, 226, 0.2);
+    color: #8a2be2;
+    border: 1px solid rgba(138, 43, 226, 0.4);
+}
+
+.ip-item-meta {
+    font-size: 14px;
+    color: #a0aec0;
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+.ip-item-meta strong {
+    color: #00c6ff;
+    margin-right: 8px;
+}
+
+.ip-item-description {
+    font-size: 14px;
+    color: #7f8ea3;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+/* 竞赛列表网格 */
+.competitions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* 竞赛卡片 */
+.competition-card {
+    background: rgba(15, 20, 30, 0.85);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 0 25px rgba(0, 198, 255, 0.15);
+    border: 1px solid rgba(0, 198, 255, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.competition-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 35px rgba(0, 198, 255, 0.3);
+    border-color: rgba(0, 198, 255, 0.3);
+}
+
+.competition-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.competition-card-title {
+    font-size: 24px;
+    color: #00c6ff;
+    margin: 0;
+    flex: 1;
+    text-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+}
+
+.award-count-badge {
+    background: rgba(0, 198, 255, 0.2);
+    color: #00c6ff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid rgba(0, 198, 255, 0.3);
+    white-space: nowrap;
+    margin-left: 15px;
+}
+
+.award-count-badge.no-awards {
+    background: rgba(160, 174, 192, 0.2);
+    color: #a0aec0;
+    border-color: rgba(160, 174, 192, 0.3);
+}
+
+.competition-website-link {
+    margin: 10px 0 15px 0;
+}
+
+.website-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #00c6ff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(0, 198, 255, 0.1);
+    border: 1px solid rgba(0, 198, 255, 0.3);
+    transition: all 0.3s ease;
+    text-shadow: 0 0 8px rgba(0, 198, 255, 0.5);
+}
+
+.website-link:hover {
+    background: rgba(0, 198, 255, 0.2);
+    border-color: rgba(0, 198, 255, 0.5);
+    box-shadow: 0 0 15px rgba(0, 198, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.competition-card-description {
+    color: #cbd5e0;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 20px 0;
+    flex: 1;
+    /* 限制显示两行，超出部分用省略号 */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
+}
+
+.view-details-btn {
+    background: linear-gradient(135deg, #00c6ff, #1de9b6);
+    color: #0b0f19;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.view-details-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 198, 255, 0.4);
+}
+
+/* 奖项统计（卡片内） */
+.award-stats {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.stat-item:hover::before {
+    left: 100%;
+}
+
+.stat-international {
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(238, 90, 111, 0.2));
+    color: #ff6b6b;
+    border: 1px solid rgba(255, 107, 107, 0.4);
+    box-shadow: 0 2px 10px rgba(255, 107, 107, 0.2);
+}
+
+.stat-national {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 237, 78, 0.2));
+    color: #ffd700;
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    box-shadow: 0 2px 10px rgba(255, 215, 0, 0.2);
+}
+
+.stat-provincial {
+    background: linear-gradient(135deg, rgba(192, 192, 192, 0.2), rgba(232, 232, 232, 0.2));
+    color: #c0c0c0;
+    border: 1px solid rgba(192, 192, 192, 0.4);
+    box-shadow: 0 2px 10px rgba(192, 192, 192, 0.2);
+}
+
+.stat-icon {
+    font-size: 1.2rem;
+    filter: drop-shadow(0 0 4px currentColor);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+}
+
+.stat-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-shadow: 0 0 8px currentColor;
+}
+
+/* 竞赛详情统计面板 */
+.competition-stats-panel {
+    background: rgba(15, 20, 30, 0.85);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 0 25px rgba(0, 198, 255, 0.15);
+    border: 1px solid rgba(0, 198, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.competition-stats-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff6b6b, #ffd700, #c0c0c0, #00c6ff);
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.stats-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(0, 198, 255, 0.2);
+}
+
+.stats-title {
+    font-size: 24px;
+    color: #00c6ff;
+    margin: 0;
+    text-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+}
+
+.stats-total {
+    font-size: 18px;
+    color: #cbd5e0;
+}
+
+.total-number {
+    font-size: 28px;
+    font-weight: 700;
+    color: #00c6ff;
+    text-shadow: 0 0 12px rgba(0, 198, 255, 0.6);
+    margin: 0 5px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: rgba(20, 25, 35, 0.9);
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    border: 2px solid transparent;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.stat-card:hover::before {
+    opacity: 1;
+}
+
+.stat-card-international {
+    border-color: rgba(255, 107, 107, 0.3);
+    box-shadow: 0 4px 20px rgba(255, 107, 107, 0.2);
+}
+
+.stat-card-international:hover {
+    border-color: rgba(255, 107, 107, 0.6);
+    box-shadow: 0 8px 30px rgba(255, 107, 107, 0.4);
+}
+
+.stat-card-national {
+    border-color: rgba(255, 215, 0, 0.3);
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.2);
+}
+
+.stat-card-national:hover {
+    border-color: rgba(255, 215, 0, 0.6);
+    box-shadow: 0 8px 30px rgba(255, 215, 0, 0.4);
+}
+
+.stat-card-provincial {
+    border-color: rgba(192, 192, 192, 0.3);
+    box-shadow: 0 4px 20px rgba(192, 192, 192, 0.2);
+}
+
+.stat-card-provincial:hover {
+    border-color: rgba(192, 192, 192, 0.6);
+    box-shadow: 0 8px 30px rgba(192, 192, 192, 0.4);
+}
+
+.stat-card-icon {
+    font-size: 3rem;
+    filter: drop-shadow(0 0 10px currentColor);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.stat-card-international .stat-card-icon {
+    color: #ff6b6b;
+}
+
+.stat-card-national .stat-card-icon {
+    color: #ffd700;
+}
+
+.stat-card-provincial .stat-card-icon {
+    color: #c0c0c0;
+}
+
+.stat-card-content {
+    flex: 1;
+}
+
+.stat-card-label {
+    font-size: 0.9rem;
+    color: #a0aec0;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-card-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.stat-card-international .stat-card-value {
+    color: #ff6b6b;
+    text-shadow: 0 0 20px rgba(255, 107, 107, 0.6);
+}
+
+.stat-card-national .stat-card-value {
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+.stat-card-provincial .stat-card-value {
+    color: #c0c0c0;
+    text-shadow: 0 0 20px rgba(192, 192, 192, 0.6);
+}
+
+.stat-card-unit {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.stat-card-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.stat-card-international .stat-card-glow {
+    background: radial-gradient(circle, rgba(255, 107, 107, 0.3), transparent);
+}
+
+.stat-card-national .stat-card-glow {
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.3), transparent);
+}
+
+.stat-card-provincial .stat-card-glow {
+    background: radial-gradient(circle, rgba(192, 192, 192, 0.3), transparent);
+}
+
+.stat-card:hover .stat-card-glow {
+    opacity: 1;
+    animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+    50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.1; }
+}
+
+/* 竞赛详情头部 */
+.competition-detail-header {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(0, 198, 255, 0.2);
+}
+
+.back-btn {
+    background: rgba(0, 198, 255, 0.1);
+    color: #00c6ff;
+    border: 1px solid rgba(0, 198, 255, 0.3);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: rgba(0, 198, 255, 0.2);
+    transform: translateX(-3px);
+}
+
+.competition-detail-title {
+    font-size: 32px;
+    color: #00c6ff;
+    margin: 0 0 15px 0;
+    text-shadow: 0 0 12px rgba(0, 198, 255, 0.6);
+}
+
+.competition-detail-header .competition-website-link {
+    margin: 15px 0;
+}
+
+.competition-detail-header .website-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #00c6ff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: rgba(0, 198, 255, 0.1);
+    border: 1px solid rgba(0, 198, 255, 0.3);
+    transition: all 0.3s ease;
+    text-shadow: 0 0 8px rgba(0, 198, 255, 0.5);
+}
+
+.competition-detail-header .website-link:hover {
+    background: rgba(0, 198, 255, 0.2);
+    border-color: rgba(0, 198, 255, 0.5);
+    box-shadow: 0 0 20px rgba(0, 198, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.competition-detail-description {
+    color: #cbd5e0;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 竞赛组 */
+.competition-group {
+    background: rgba(15, 20, 30, 0.85);
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 0 25px rgba(0, 198, 255, 0.15);
+    border: 1px solid rgba(0, 198, 255, 0.1);
+}
+
+.competition-header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(0, 198, 255, 0.2);
+}
+
+.competition-title {
+    font-size: 28px;
+    color: #00c6ff;
+    margin: 0 0 15px 0;
+    text-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+}
+
+.competition-description {
+    color: #cbd5e0;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 年份分组 - 一级标题 */
+.year-group {
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.year-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #00c6ff;
+    margin: 0 0 30px 0;
+    padding: 20px 30px;
+    background: linear-gradient(135deg, 
+        rgba(0, 198, 255, 0.15) 0%, 
+        rgba(0, 198, 255, 0.05) 100%);
+    border-radius: 16px;
+    border: 2px solid rgba(0, 198, 255, 0.3);
+    border-left: 6px solid #00c6ff;
+    box-shadow: 0 4px 20px rgba(0, 198, 255, 0.2),
+                inset 0 0 30px rgba(0, 198, 255, 0.05);
+    text-shadow: 0 0 15px rgba(0, 198, 255, 0.6);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: 1px;
+}
+
+.year-title::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(0, 198, 255, 0.2), 
+        transparent);
+    animation: shimmer 3s infinite;
+}
+
+.year-title::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 60%;
+    background: linear-gradient(180deg, 
+        #00c6ff 0%, 
+        rgba(0, 198, 255, 0.3) 100%);
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(0, 198, 255, 0.8);
+}
+
+.year-icon {
+    font-size: 28px;
+    display: inline-block;
+    margin-right: 8px;
+    filter: drop-shadow(0 0 8px rgba(0, 198, 255, 0.8));
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+.year-text {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
+}
+
+/* 赛道分组 - 二级标题，有缩进表示层级 */
+.track-group {
+    margin-bottom: 35px;
+    margin-left: 25px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.track-group::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, 
+        rgba(255, 215, 0, 0.4) 0%, 
+        rgba(255, 215, 0, 0.1) 100%);
+    border-radius: 2px;
+}
+
+.track-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #ffd700;
+    margin: 0 0 20px 0;
+    padding: 15px 25px;
+    background: linear-gradient(135deg, 
+        rgba(255, 215, 0, 0.12) 0%, 
+        rgba(255, 215, 0, 0.04) 100%);
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 215, 0, 0.25);
+    border-left: 4px solid #ffd700;
+    box-shadow: 0 3px 15px rgba(255, 215, 0, 0.15),
+                inset 0 0 20px rgba(255, 215, 0, 0.03);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.track-title::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 215, 0, 0.15), 
+        transparent);
+    animation: shimmer 4s infinite;
+}
+
+.track-title::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 17px;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 50%;
+    background: linear-gradient(180deg, 
+        #ffd700 0%, 
+        rgba(255, 215, 0, 0.3) 100%);
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+}
+
+.track-icon {
+    font-size: 20px;
+    display: inline-block;
+    margin-right: 6px;
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.6));
+    animation: iconFloat 3.5s ease-in-out infinite;
+}
+
+.track-text {
+    position: relative;
+    z-index: 1;
+}
+
+/* 奖项行 - 三级内容，进一步缩进 */
+.track-group .awards-row {
+    margin-left: 15px;
+    padding-left: 15px;
+    position: relative;
+}
+
+.track-group .awards-row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, 
+        rgba(160, 174, 192, 0.3) 0%, 
+        rgba(160, 174, 192, 0.1) 100%);
+    border-radius: 1px;
+}
+
+.year-group > .awards-row {
+    margin-left: 10px;
+    padding-left: 10px;
+}
+
+/* 奖项行 */
+.awards-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+/* 奖项卡片 */
+.award-card-item {
+    flex: 0 0 calc(33.333% - 17px);
+    min-width: 280px;
+    background: rgba(20, 25, 35, 0.9);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 198, 255, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.award-card-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 198, 255, 0.3);
+    border-color: rgba(0, 198, 255, 0.3);
+}
+
+.award-image-container {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.3);
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 无图片时的占位符样式 */
+.award-image-placeholder {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, 
+        rgba(0, 198, 255, 0.15) 0%,
+        rgba(29, 233, 182, 0.1) 50%,
+        rgba(0, 198, 255, 0.15) 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 2px solid rgba(0, 198, 255, 0.2);
+}
+
+.award-image-placeholder::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, 
+        rgba(0, 198, 255, 0.1) 0%,
+        transparent 70%);
+    animation: placeholderPulse 4s ease-in-out infinite;
+}
+
+@keyframes placeholderPulse {
+    0%, 100% { 
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 0.8;
+        transform: scale(1.1);
+    }
+}
+
+.placeholder-icon {
+    font-size: 64px;
+    filter: drop-shadow(0 0 20px rgba(0, 198, 255, 0.6));
+    animation: iconFloat 3s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 12px;
+}
+
+@keyframes iconFloat {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% { 
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+.placeholder-text {
+    font-size: 16px;
+    color: #00c6ff;
+    font-weight: 600;
+    text-shadow: 0 0 15px rgba(0, 198, 255, 0.8),
+                 0 0 30px rgba(0, 198, 255, 0.4);
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+    animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+    0% { 
+        text-shadow: 0 0 15px rgba(0, 198, 255, 0.8),
+                     0 0 30px rgba(0, 198, 255, 0.4);
+    }
+    100% { 
+        text-shadow: 0 0 25px rgba(0, 198, 255, 1),
+                     0 0 50px rgba(0, 198, 255, 0.6),
+                     0 0 75px rgba(29, 233, 182, 0.4);
+    }
+}
+
+.placeholder-decoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 20px,
+            rgba(0, 198, 255, 0.05) 20px,
+            rgba(0, 198, 255, 0.05) 40px
+        );
+    opacity: 0.5;
+    z-index: 0;
+}
+
+/* 无图片卡片的特殊样式 */
+.award-card-no-image {
+    border-top: 3px solid rgba(0, 198, 255, 0.3);
+}
+
+.award-card-no-image:hover {
+    border-top-color: rgba(0, 198, 255, 0.6);
+}
+
+.award-card-no-image .award-content {
+    padding-top: 25px;
+}
+
+.award-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.award-image-container:hover .award-image {
+    transform: scale(1.05);
+}
+
+/* 点击放大提示 */
+.image-zoom-hint {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.award-image-container:hover .image-zoom-hint {
+    opacity: 1;
+}
+
+.award-content {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.award-header {
+    margin-bottom: 15px;
+}
+
+.award-details {
+    margin-top: 15px;
+    margin-bottom: 15px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    border-top: 1px solid rgba(0, 198, 255, 0.15);
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.award-name {
+    font-size: 18px;
+    color: #ffffff;
+    margin: 0 0 12px 0;
+    font-weight: 600;
+    text-shadow: 0 0 6px rgba(0, 198, 255, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    line-height: 1.4;
+}
+
+.award-name .award-level-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+}
+
+.award-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+/* 团队负责人样式 */
+.award-team-leader {
+    margin: 8px 0;
+    font-size: 0.9rem;
+    color: #ffd89b;
+    padding: 8px 12px;
+    background: linear-gradient(135deg, 
+        rgba(255, 193, 7, 0.15) 0%, 
+        rgba(255, 193, 7, 0.05) 100%);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+    border-left: 3px solid #ffc107;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 10px rgba(255, 193, 7, 0.1),
+                inset 0 0 15px rgba(255, 193, 7, 0.05);
+    transition: all 0.3s ease;
+}
+
+.award-team-leader .award-label {
+    font-weight: 600;
+    color: #ffc107;
+    flex-shrink: 0;
+}
+
+.award-team-leader .award-value {
+    color: #ffd89b;
+    flex: 1;
+}
+
+.award-team-leader:hover {
+    background: linear-gradient(135deg, 
+        rgba(255, 193, 7, 0.2) 0%, 
+        rgba(255, 193, 7, 0.1) 100%);
+    border-color: rgba(255, 193, 7, 0.5);
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2),
+                inset 0 0 20px rgba(255, 193, 7, 0.08);
+    transform: translateX(2px);
+}
+
+/* 团队成员样式 */
+.award-members {
+    margin: 8px 0;
+    font-size: 0.9rem;
+    color: #a0f0d0;
+    padding: 8px 12px;
+    background: linear-gradient(135deg, 
+        rgba(16, 185, 129, 0.15) 0%, 
+        rgba(16, 185, 129, 0.05) 100%);
+    border-radius: 8px;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-left: 3px solid #10b981;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 10px rgba(16, 185, 129, 0.1),
+                inset 0 0 15px rgba(16, 185, 129, 0.05);
+    transition: all 0.3s ease;
+}
+
+.award-members .award-label {
+    font-weight: 600;
+    color: #10b981;
+    flex-shrink: 0;
+}
+
+.award-members .award-value {
+    color: #a0f0d0;
+    flex: 1;
+    word-break: break-word;
+}
+
+.award-members:hover {
+    background: linear-gradient(135deg, 
+        rgba(16, 185, 129, 0.2) 0%, 
+        rgba(16, 185, 129, 0.1) 100%);
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2),
+                inset 0 0 20px rgba(16, 185, 129, 0.08);
+    transform: translateX(2px);
+}
+
+.award-level-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.award-level-badge.level-international {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+    color: #ffffff;
+}
+
+.award-level-badge.level-national {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    color: #1a1a1a;
+}
+
+.award-level-badge.level-provincial {
+    background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+    color: #1a1a1a;
+}
+
+.award-year {
+    color: #00c6ff;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 5px 12px;
+    background: rgba(0, 198, 255, 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(0, 198, 255, 0.2);
+}
+
+.award-track {
+    color: #ffd700;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 5px 12px;
+    background: rgba(255, 215, 0, 0.15);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.award-info {
+    color: #a0aec0 !important;
+    font-size: 14px !important;
+    margin-top: 10px !important;
+    margin-bottom: 8px !important;
+    line-height: 1.6 !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    padding: 8px 0 !important;
+    border-bottom: 1px solid rgba(0, 198, 255, 0.1) !important;
+    min-height: auto !important;
+}
+
+.award-info:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.award-info strong {
+    color: #00c6ff;
+    margin-right: 8px;
+    font-weight: 600;
+    text-shadow: 0 0 8px rgba(0, 198, 255, 0.4);
+}
+
+.award-description {
+    color: #cbd5e0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-top: 10px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    border-left: 3px solid #00c6ff;
+    flex: 1;
+}
+
+/* 无奖项提示 */
+.no-awards-message {
+    text-align: center;
+    padding: 60px 20px;
+    color: #a0aec0;
+}
+
+.no-awards-message p {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.no-awards-message .hint {
+    font-size: 14px;
+    color: #666;
+    margin-top: 15px;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .award-card-item {
+        flex: 0 0 calc(50% - 13px);
+    }
+}
+
+/* =================== 图片放大查看模态框 =================== */
+.award-image-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.award-image-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.award-image-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+}
+
+.award-image-modal-content {
+    position: relative;
+    z-index: 10001;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: modalImageSlideIn 0.3s ease;
+}
+
+@keyframes modalImageSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.award-image-modal-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: #fff;
+    font-size: 32px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.award-image-modal-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.award-image-modal-img {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8),
+                0 0 40px rgba(0, 198, 255, 0.3);
+    border: 2px solid rgba(0, 198, 255, 0.3);
+}
+
+.award-image-modal-title {
+    margin-top: 20px;
+    color: #fff;
+    font-size: 18px;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(0, 198, 255, 0.6);
+    max-width: 80vw;
+    word-break: break-word;
+}
+
+@media (max-width: 768px) {
+    .award-card-item {
+        flex: 0 0 100%;
+    }
+    
+    .awards-section {
+        padding: 40px 3%;
+    }
+    
+    .competition-group {
+        padding: 25px;
+    }
+    
+    .award-image-modal-img {
+        max-height: 80vh;
+    }
+    
+    .award-image-modal-close {
+        top: -50px;
+        right: -10px;
+    }
+}
+
+/* =================== 知识产权（软著和专利）样式 =================== */
+.ip-section {
+    margin-top: 80px;
+    padding: 40px 0;
+}
+
+.ip-category {
+    margin-bottom: 50px;
+}
+
+.ip-category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(0, 198, 255, 0.3);
+}
+
+.ip-category-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #00c6ff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+    margin: 0;
+}
+
+.ip-category-icon {
+    font-size: 32px;
+    filter: drop-shadow(0 0 8px rgba(0, 198, 255, 0.6));
+}
+
+.ip-category-text {
+    flex: 1;
+}
+
+.ip-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.ip-card-item {
+    background: rgba(15, 20, 30, 0.85);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 198, 255, 0.2);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.ip-card-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 198, 255, 0.3);
+    border-color: rgba(0, 198, 255, 0.4);
+}
+
+.ip-image-container {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+}
+
+/* 知识产权无图片占位符 */
+.ip-image-placeholder {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, 
+        rgba(0, 198, 255, 0.15) 0%,
+        rgba(29, 233, 182, 0.1) 50%,
+        rgba(0, 198, 255, 0.15) 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 2px solid rgba(0, 198, 255, 0.2);
+}
+
+.ip-image-placeholder::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, 
+        rgba(0, 198, 255, 0.1) 0%,
+        transparent 70%);
+    animation: placeholderPulse 4s ease-in-out infinite;
+}
+
+.ip-image-placeholder .placeholder-icon {
+    font-size: 64px;
+    filter: drop-shadow(0 0 20px rgba(0, 198, 255, 0.6));
+    animation: iconFloat 3s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 12px;
+}
+
+.ip-image-placeholder .placeholder-text {
+    font-size: 16px;
+    color: #00c6ff;
+    font-weight: 600;
+    text-shadow: 0 0 15px rgba(0, 198, 255, 0.8),
+                 0 0 30px rgba(0, 198, 255, 0.4);
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+    animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+.ip-image-placeholder .placeholder-decoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 20px,
+            rgba(0, 198, 255, 0.05) 20px,
+            rgba(0, 198, 255, 0.05) 40px
+        );
+    opacity: 0.5;
+    z-index: 0;
+}
+
+/* 无图片知识产权卡片的特殊样式 */
+.ip-card-no-image {
+    border-top: 3px solid rgba(0, 198, 255, 0.3);
+}
+
+.ip-card-no-image:hover {
+    border-top-color: rgba(0, 198, 255, 0.6);
+}
+
+.ip-card-no-image .ip-content {
+    padding-top: 25px;
+}
+
+.ip-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.ip-image-container:hover .ip-image {
+    transform: scale(1.1);
+}
+
+.ip-image-container:hover .image-zoom-hint {
+    opacity: 1;
+}
+
+.ip-content {
+    padding: 20px;
+}
+
+.ip-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.ip-icon {
+    font-size: 24px;
+    filter: drop-shadow(0 0 6px rgba(0, 198, 255, 0.6));
+}
+
+.ip-type-badge {
+    background: linear-gradient(135deg, rgba(0, 198, 255, 0.2), rgba(29, 233, 182, 0.2));
+    color: #00c6ff;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid rgba(0, 198, 255, 0.3);
+}
+
+.ip-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #e0e6f0;
+    margin: 0 0 15px 0;
+    line-height: 1.4;
+    text-shadow: 0 0 8px rgba(0, 198, 255, 0.3);
+}
+
+.ip-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    color: #a0aec0;
+}
+
+.ip-number,
+.ip-patent-type,
+.ip-authors,
+.ip-date {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ip-status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+    width: fit-content;
+}
+
+.ip-status.status-ok {
+    background: rgba(29, 233, 182, 0.2);
+    color: #1de9b6;
+    border: 1px solid rgba(29, 233, 182, 0.3);
+}
+
+.ip-status.status-wait {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.ip-website-link {
+    margin-top: 12px;
+}
+
+.ip-website-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #00c6ff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(0, 198, 255, 0.1);
+    border: 1px solid rgba(0, 198, 255, 0.3);
+    transition: all 0.3s ease;
+    text-shadow: 0 0 8px rgba(0, 198, 255, 0.5);
+}
+
+.ip-website-link-btn:hover {
+    background: rgba(0, 198, 255, 0.2);
+    border-color: rgba(0, 198, 255, 0.5);
+    box-shadow: 0 0 15px rgba(0, 198, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+/* 软著和专利统计卡片样式 */
+.global-stat-copyright {
+    background: linear-gradient(135deg, rgba(0, 198, 255, 0.15), rgba(29, 233, 182, 0.15));
+    border: 2px solid rgba(0, 198, 255, 0.3);
+}
+
+.global-stat-copyright:hover {
+    border-color: rgba(0, 198, 255, 0.6);
+    box-shadow: 0 20px 60px rgba(0, 198, 255, 0.3);
+}
+
+.global-stat-patent {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.15), rgba(255, 152, 0, 0.15));
+    border: 2px solid rgba(255, 193, 7, 0.3);
+}
+
+.global-stat-patent:hover {
+    border-color: rgba(255, 193, 7, 0.6);
+    box-shadow: 0 20px 60px rgba(255, 193, 7, 0.3);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .ip-cards-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .ip-category-title {
+        font-size: 24px;
+    }
+}
+

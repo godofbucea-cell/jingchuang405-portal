@@ -1,0 +1,13 @@
+node_modules/
+client/node_modules/
+public/dist/
+public/uploads/
+.env
+.env.*
+!.env.example
+data/*.bak
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
