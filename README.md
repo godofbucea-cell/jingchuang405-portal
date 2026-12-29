@@ -28,6 +28,14 @@
 
 ![高校学科竞赛团队管理与 AI Agent 平台首页](docs/assets/portal_home.png)
 
+### 团队成员
+
+![团队成员展示页面与竞赛助手入口](docs/assets/portal_members.png)
+
+### 管理员后台登录
+
+![管理员后台登录页面与竞赛助手入口](docs/assets/portal_admin.png)
+
 ## 🚀 核心亮点
 
 - 🏠 **门户展示**：首页、关于、成员、竞赛成果 / 奖项、新闻列表与详情、项目、教程、联系我们。
