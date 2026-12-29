@@ -22,6 +22,12 @@
 
 > **English:** Portal and content-management website for the Jingchuang 405 competition studio. Node.js + Express 5 backend with a JSON-file database, bcrypt password hashing and express-session admin authentication; React 19 + Vite frontend plus legacy static pages. In this public copy, secrets and default admin credentials are configured via environment variables, and member records are fictional sample data.
 
+## 🖼️ 项目展示与效果截图
+
+### 门户网站首页
+
+![高校学科竞赛团队管理与 AI Agent 平台首页](docs/assets/portal_home.png)
+
 ## 🚀 核心亮点
 
 - 🏠 **门户展示**：首页、关于、成员、竞赛成果 / 奖项、新闻列表与详情、项目、教程、联系我们。
@@ -73,6 +79,7 @@ Qwen3-8B 的回答能够给出更具体的工具链步骤、验证方法和验�
 
 ```text
 .
+├── docs/assets/              # 项目展示与效果截图
 ├── server.js              # Express 服务与 API
 ├── data/database.json     # 数据文件（公开版本为虚构示例数据）
 ├── client/                # React 前端源码（Vite）
