@@ -37,7 +37,7 @@ if (!SESSION_SECRET || SESSION_SECRET.length < 32) {
 // 创建Express应用
 const app = express();
 app.set('trust proxy', 1); // IIS 反向代理后识别真实客户端 IP
-const PORT = 3000;
+const PORT = Number(process.env.PORT || 3000);
 
 // 配置CORS，指定允许的来源（更安全）
 app.use(cors({
@@ -147,7 +147,7 @@ const errorHandler = (err, req, res, next) => {
 // 注册错误处理中间件（需要放在所有路由后面）
 
 // ========== 数据库 ==========
-const dataDir = path.join(__dirname, "data");
+const dataDir = global.jcDemoDir || path.join(__dirname, "data");
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir);
 
 const dbPath = path.join(dataDir, "database.json");
@@ -396,6 +396,7 @@ app.get("/api/database/backup", requireAuth, (req, res, next) => {
 // ====================================
 
 // 获取所有竞赛
+require('./agent').mount(app, PORT);
 app.get("/api/competitions", (req, res, next) => {
     try {
         const db = readDB();
@@ -1838,7 +1839,7 @@ app.use((err, req, res, next) => {
 })();
 
 // 启动服务器
-const server = app.listen(PORT, () => {
+const server = app.listen(PORT, global.jcDemoDir ? "127.0.0.1" : undefined, () => {
     const indexFile = path.join(reactAppDir, "index.html");
     console.log(`✅ 服务器运行中：http://localhost:${PORT}`);
     console.log(`📁 React 入口：${reactAppDir}`);

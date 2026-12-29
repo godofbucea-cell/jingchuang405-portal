@@ -38,7 +38,7 @@ export default function SiteLayout({ children, adminPath = '/admin/login' }) {
       {children}
 
       <footer>
-        <p>工程实践创新中心精创405竞赛工作室 | 计231 甘立发 制</p>
+        <p>工程实践创新中心精创405竞赛工作室</p>
       </footer>
     </div>
   );

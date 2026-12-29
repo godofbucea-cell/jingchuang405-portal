@@ -4,7 +4,7 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test agent.test.js agent-extra.test.js integration.test.js",
     "start": "node server.js",
     "local": "npm run build:client && node server.js",
     "build:client": "node scripts/clean-dist.js && npm --prefix client install && npm --prefix client run build && node scripts/patch-dist-html.js",

@@ -1,0 +1,42 @@
+[
+  {
+    "question": "定时器怎么学",
+    "model": "Qwen3-1.7B",
+    "tokens": 181,
+    "status": "ok",
+    "ms": 2521,
+    "answer": "练习建议 · STM32 嵌入式开发 [1]\n练习：使用HAL库配置一个定时器，并设置其周期为100ms。\n\n验收：  \n输入：`TIM_HandleTypeDef htim2;`  \n输出：定时器初始化成功，周期为100ms。"
+  },
+  {
+    "question": "嵌入式两周备赛计划",
+    "model": "Qwen3-1.7B",
+    "tokens": 168,
+    "status": "ok",
+    "ms": 1579,
+    "answer": "练习建议 · C/C++ 嵌入式开发 [1]\n练习：编写一个简单的C程序，实现对输入字符串的反转，并输出结果。  \n验收：输入 \"hello\"，预期输出 \"olleh\""
+  },
+  {
+    "question": "我没有开发板，只能用电脑，嵌入式怎么入门？",
+    "model": "Qwen3-1.7B",
+    "tokens": 188,
+    "status": "ok",
+    "ms": 2145,
+    "answer": "练习建议 · C/C++ 嵌入式开发 [1]\n练习：使用虚拟仿真工具或IDE进行简单的C语言编程，如编写一个控制台程序输出“Hello, World!”。\n\n验收：输入如下代码并编译运行，预期输出为“Hello, World!”。"
+  },
+  {
+    "question": "Python入门，怎样验证自己写的程序是对的？",
+    "model": "Qwen3-1.7B",
+    "tokens": 176,
+    "status": "ok",
+    "ms": 2020,
+    "answer": "练习建议 · Python 编程基础 [1]\n练习：使用 Python 的 `print()` 函数输出“Hello, World!”并确保运行无误。\n\n验收：输入：`print(\"Hello, World!\")`，预期输出：`Hello, World!`"
+  },
+  {
+    "question": "工训赛获奖情况",
+    "model": "Qwen3-1.7B",
+    "tokens": 342,
+    "status": "ok",
+    "ms": 1749,
+    "answer": "相关记录 [1] 中国大学生工程实践与创新能力竞赛（工训赛） · 2025 · 垃圾分类 · 北京市一等奖 × 1"
+  }
+]

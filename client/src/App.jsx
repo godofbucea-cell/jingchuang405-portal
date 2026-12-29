@@ -1,3 +1,4 @@
+import Agent from './components/Agent';
 import { Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -37,6 +38,7 @@ export default function App() {
             <Route path="/admin/*" element={<AdminDashboard />} />
           </Route>
         </Routes>
+        <Agent />
       </RouteErrorBoundary>
     </AuthProvider>
   );

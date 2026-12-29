@@ -50,12 +50,6 @@ export default function Contact() {
 
           <div className="contact-info">
             <div className="info-box">
-              <h3>学生负责人</h3>
-              <p>
-                <strong>姓名：</strong>甘立发
-              </p>
-            </div>
-            <div className="info-box">
               <h3>实验室地址</h3>
               <p>北京建筑大学工程实践创新中心 405 室</p>
             </div>

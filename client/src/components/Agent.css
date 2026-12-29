@@ -1,0 +1,19 @@
+.jc-agent{position:fixed;z-index:1500;right:18px;bottom:22px;color:#e8f6ff;font:15px/1.55 system-ui}
+.jc-agent section{width:min(380px,90vw);max-height:72dvh;overflow:auto;box-sizing:border-box;padding:18px;background:#0b1a2af7;border:1px solid #256484;border-radius:18px;box-shadow:0 14px 50px #00152a50}
+.jc-agent button,.jc-agent input{font:inherit;border-radius:10px;padding:8px 12px;border:1px solid #285577;background:#102d47;color:#def;cursor:pointer}
+.jc-agent button:hover,.jc-agent>button,.jc-agent form button{background:#00c6ff;color:#042038}
+.jc-agent button:disabled{opacity:.55}
+.jc-agent header,.jc-agent form{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0}
+.jc-agent input{min-width:0;flex:1;cursor:text}
+.jc-agent a,.jc-agent strong{color:#66dbff}
+.jc-agent article{padding:12px 0;border-top:1px solid #25506b;overflow-wrap:anywhere}
+.jc-agent small{display:block;color:#abc6de;margin:8px 0}
+.jc-agent p{margin:6px 0}
+.jc-agent .agent-control{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.jc-agent .agent-control button{white-space:nowrap;font-size:12px}
+.jc-agent summary{cursor:pointer;color:#b5ccde;font-size:13px}
+.jc-agent article b{color:#8fe3b0}
+.jc-agent .agent-stage{margin:12px 0;padding:8px 12px;background:#102d47;border-left:3px solid #8fe3b0;border-radius:5px}
+.jc-agent article a{color:#8ddcff}
+.jc-agent form input{min-width:0;flex:1}
+.jc-agent details{border-radius:8px;background:#051321;padding:9px}

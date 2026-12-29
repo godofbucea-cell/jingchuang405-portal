@@ -1,0 +1,204 @@
+[
+  {
+    "strategy": "fixed",
+    "rounds": 0,
+    "passed": 10,
+    "total": 10,
+    "p95ms": 2.09,
+    "groups": {
+      "multi": {
+        "passed": 4,
+        "total": 4
+      },
+      "simple": {
+        "passed": 3,
+        "total": 3
+      },
+      "empty": {
+        "passed": 2,
+        "total": 2
+      },
+      "boundary": {
+        "passed": 1,
+        "total": 1
+      }
+    },
+    "pairedAgainstFixed": null,
+    "tokensPerSuccess": 0,
+    "samples": [
+      {
+        "question": "嵌入式两周备赛计划",
+        "group": "multi",
+        "pass": true,
+        "mode": "站内检索",
+        "outcome": "matched",
+        "stop": "fixed",
+        "reads": 1,
+        "retries": 0,
+        "tokens": 0,
+        "modelCalls": 0,
+        "tools": [
+          "tutorials/ok",
+          "tutorials/ok",
+          "tutorials/ok",
+          "tutorials/ok"
+        ],
+        "ms": 2.09
+      },
+      {
+        "question": "视觉2天备赛计划",
+        "group": "multi",
+        "pass": true,
+        "mode": "站内检索",
+        "outcome": "matched",
+        "stop": "fixed",
+        "reads": 1,
+        "retries": 0,
+        "tokens": 0,
+        "modelCalls": 0,
+        "tools": [
+          "tutorials/ok",
+          "tutorials/ok",
+          "tutorials/ok",
+          "tutorials/ok"
+        ],
+        "ms": 1.11
+      },
+      {
+        "question": "工训赛有哪些奖项",
+        "group": "simple",
+        "pass": true,
+        "mode": "站内检索",
+        "outcome": "matched",
+        "stop": "fixed",
+        "reads": 2,
+        "retries": 0,
+        "tokens": 0,
+        "modelCalls": 0,
+        "tools": [
+          "awards/ok"
+        ],
+        "ms": 0.45
+      },
+      {
+        "question": "2025年工训赛垃圾分类赛道二等奖有几项",
+        "group": "multi",
+        "pass": true,
+        "mode": "站内检索",
+        "outcome": "matched",
+        "stop": "fixed",
+        "reads": 2,
+        "retries": 0,
+        "tokens": 0,
+        "modelCalls": 0,
+        "tools": [
+          "awards/ok"
+        ],
+        "ms": 0.19
+      },
+      {
+        "question": "2023年工训赛获奖",
+        "group": "empty",
+        "pass": true,
+        "mode": "站内检索",
+        "outcome": "empty",
+        "stop": "fixed",
+        "reads": 2,
+        "retries": 0,
+        "tokens": 0,
+        "modelCalls": 0,
+        "tools": [
+          "awards/empty"
+        ],
+        "ms": 0.09
+      },
+      {
+        "question": "嵌入式怎么入门",
+        "group": "simple",
+        "pass": true,
+        "mode": "站内检索",
+        "outcome": "matched",
+        "stop": "fixed",
+        "reads": 1,
+        "retries": 0,
+        "tokens": 0,
+        "modelCalls": 0,
+        "tools": [
+          "tutorials/ok",
+          "tutorials/ok",
+          "tutorials/ok",
+          "tutorials/ok"
+        ],
+        "ms": 0.76
+      },
+      {
+        "question": "火星锦标赛",
+        "group": "empty",
+        "pass": true,
+        "mode": "站内检索",
+        "outcome": "empty",
+        "stop": "fixed",
+        "reads": 1,
+        "retries": 0,
+        "tokens": 0,
+        "modelCalls": 0,
+        "tools": [
+          "competitions/empty"
+        ],
+        "ms": 0.37
+      },
+      {
+        "question": "机创赛怎么准备，得过什么奖",
+        "group": "multi",
+        "pass": true,
+        "mode": "站内检索",
+        "outcome": "matched",
+        "stop": "fixed",
+        "reads": 3,
+        "retries": 0,
+        "tokens": 0,
+        "modelCalls": 0,
+        "tools": [
+          "tutorials/ok",
+          "tutorials/ok",
+          "tutorials/ok",
+          "awards/ok"
+        ],
+        "ms": 0.52
+      },
+      {
+        "question": "最新资讯",
+        "group": "simple",
+        "pass": true,
+        "mode": "站内检索",
+        "outcome": "matched",
+        "stop": "fixed",
+        "reads": 1,
+        "retries": 0,
+        "tokens": 0,
+        "modelCalls": 0,
+        "tools": [
+          "news/ok"
+        ],
+        "ms": 0.09
+      },
+      {
+        "question": "工训赛报名截止时间",
+        "group": "boundary",
+        "pass": true,
+        "mode": "站内检索",
+        "outcome": "matched",
+        "stop": "fixed",
+        "reads": 2,
+        "retries": 0,
+        "tokens": 0,
+        "modelCalls": 0,
+        "tools": [
+          "countdowns/empty",
+          "competitions/ok"
+        ],
+        "ms": 0.1
+      }
+    ]
+  }
+]

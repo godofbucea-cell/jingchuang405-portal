@@ -89,6 +89,16 @@ Qwen3-8B 的回答能够给出更具体的工具链步骤、验证方法和验�
 .
 ├── docs/assets/              # 项目展示与效果截图
 ├── server.js              # Express 服务与 API
+├── agent.js               # 竞赛助手 Agent：工具路由、站内检索、模型调用与接口挂载
+├── local-ai.js            # 本地 llama.cpp 模型服务启动（默认 Qwen3-8B，可切换 --1.7b / --small）
+├── local-ai.cmd           # Windows 启动本地模型与演示站点
+├── demo.js / demo.cmd     # 本机演示模式（临时数据，仅监听 127.0.0.1）
+├── compare-local.js       # 本地模型同题对比评测
+├── evaluate.js            # 固定规则评测
+├── Qwen2.5-0.5B-Instruct.json / Qwen3-1.7B.json / Qwen3-8B.json   # 三模型同题评测结果
+├── local-evaluation.json  # 固定规则评测结果
+├── agent.test.js / agent-extra.test.js / integration.test.js   # Agent 与站点测试
+├── Agent设计说明.md        # 竞赛助手设计说明
 ├── data/database.json     # 数据文件（公开版本为虚构示例数据）
 ├── client/                # React 前端源码（Vite）
 ├── public/
